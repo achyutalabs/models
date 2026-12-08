@@ -1,0 +1,125 @@
+{
+ "title": "Order-002A snail: hidden bolt, rigid hub, twist-lock lotus cap, fine blade",
+ "filaments": [
+  "#8ECAE6",
+  "#F2C200",
+  "#FFFFFF",
+  "#F4A6C6",
+  "#141414"
+ ],
+ "plates": [
+  {
+   "name": "Body",
+   "objects": [
+    {
+     "name": "body",
+     "at": [
+      100,
+      128
+     ],
+     "parts": [
+      {
+       "name": "body",
+       "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/body.stl",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "name": "c_ring",
+     "at": [
+      175,
+      128
+     ],
+     "parts": [
+      {
+       "name": "c_ring",
+       "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/c_ring.stl",
+       "slot": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Shell and Blades",
+   "objects": [
+    {
+     "name": "shell",
+     "at": [
+      90,
+      140
+     ],
+     "parts": [
+      {
+       "name": "shell",
+       "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/shell.stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "tape_cap",
+     "at": [
+      175,
+      175
+     ],
+     "parts": [
+      {
+       "name": "tape_cap",
+       "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/tape_cap.stl",
+       "slot": 2
+      },
+      {
+       "name": "tape_cap_lotus",
+       "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/tape_cap_lotus.stl",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "name": "bolt",
+     "at": [
+      175,
+      130
+     ],
+     "parts": [
+      {
+       "name": "bolt",
+       "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/bolt.stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "cutter_fine",
+     "at": [
+      160,
+      85
+     ],
+     "parts": [
+      {
+       "name": "cutter_fine",
+       "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/cutter_fine.stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "cutter_pointed",
+     "at": [
+      200,
+      85
+     ],
+     "parts": [
+      {
+       "name": "cutter_pointed",
+       "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/cutter_pointed.stl",
+       "slot": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
