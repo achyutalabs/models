@@ -1,11 +1,11 @@
 {
  "title": "Order-002A snail: hidden bolt, rigid hub, twist-lock lotus cap, fine blade",
  "filaments": [
+  "#141414",
   "#8ECAE6",
-  "#F2C200",
   "#FFFFFF",
   "#F4A6C6",
-  "#141414"
+  "#F2C200"
  ],
  "plates": [
   {
@@ -21,7 +21,7 @@
       {
        "name": "body",
        "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/body.stl",
-       "slot": 1
+       "slot": 5
       }
      ]
     },
@@ -35,7 +35,7 @@
       {
        "name": "c_ring",
        "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/c_ring.stl",
-       "slot": 1
+       "slot": 5
       }
      ]
     }
@@ -54,7 +54,7 @@
       {
        "name": "shell",
        "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/shell.stl",
-       "slot": 2
+       "slot": 1
       }
      ]
     },
@@ -68,12 +68,12 @@
       {
        "name": "tape_cap",
        "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/tape_cap.stl",
-       "slot": 2
+       "slot": 1
       },
       {
        "name": "tape_cap_lotus",
        "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/tape_cap_lotus.stl",
-       "slot": 1
+       "slot": 5
       }
      ]
     },
@@ -87,7 +87,7 @@
       {
        "name": "bolt",
        "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/bolt.stl",
-       "slot": 2
+       "slot": 1
       }
      ]
     },
@@ -101,7 +101,7 @@
       {
        "name": "cutter_fine",
        "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/cutter_fine.stl",
-       "slot": 2
+       "slot": 1
       }
      ]
     },
@@ -115,7 +115,7 @@
       {
        "name": "cutter_pointed",
        "stl": "/mnt/project-files/order-002A-scad/og_screws/stl/cutter_pointed.stl",
-       "slot": 2
+       "slot": 1
       }
      ]
     }
