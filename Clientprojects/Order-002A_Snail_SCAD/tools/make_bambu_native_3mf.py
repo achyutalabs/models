@@ -9,10 +9,26 @@ T = zipfile.ZipFile(tpl)
 ps = json.loads(T.read('Metadata/project_settings.config'))
 fil = spec['filaments']
 ps['filament_colour'] = fil
+# Template has 2 filaments. Pad every per-filament list to len(fil), else Bambu
+# rejects the project settings when a part uses filament 3+ (loads geometry only).
+N = len(fil); N0 = len(ps['filament_settings_id'])
+PRINTER = ('extruder_ams_count', 'start_end_points', 'wipe_tower_x', 'wipe_tower_y')
 for k in list(ps):
     v = ps[k]
-    if isinstance(v, list) and len(v) == 2 and k not in ('filament_colour',) and k.startswith('filament'):
-        pass  # template already has 2 filaments, keep their profiles
+    if not isinstance(v, list) or k == 'filament_colour' or k.startswith('machine_') or k in PRINTER:
+        continue
+    if len(v) == N0 and N > N0:
+        ps[k] = v + [v[0]] * (N - N0)
+    elif k == 'filament_dev_ams_drying_ams_limitations' and len(v) == 2 * N0:
+        ps[k] = v + v[:2] * (N - N0)
+    elif k in ('filament_dev_ams_drying_temperature', 'filament_dev_ams_drying_time') and len(v) == 4 * N0:
+        ps[k] = v + v[:4] * (N - N0)
+if N > N0:
+    d = ps['different_settings_to_system']  # [process, filament 1..N0, printer]
+    ps['different_settings_to_system'] = d[:1 + N0] + [''] * (N - N0) + d[1 + N0:]
+    ps['filament_self_index'] = [str(i + 1) for i in range(N)]
+    ps['flush_volumes_matrix'] = [('0' if i == j else '280') for i in range(N) for j in range(N)]
+    ps['flush_volumes_vector'] = ['140'] * (2 * N)
 files = {}
 main_objs, items, cfg_objs, plates = [], [], [], []
 nid = 0; ident = 100
