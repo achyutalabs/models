@@ -59,6 +59,6 @@ fig.text(0.63,0.42,'\n'.join([
 ' Bulb top 119 above ring, 23 clear under the shade top',
 ' Plate sits flush under the foot (no overlap)',
 '',
-'PRINT: base ~146 cm³ (~7-8 h), plate 53 cm³, Stack ~5 h',
+'PRINT: base ~160 cm³ (~8 h), plate 53 cm³, Stack ~5 h',' Screws: 3x M3x6 countersunk (NOT M3x8: hole is 4.5 deep)',
 'NOTE: cable not cut, no joints inside: holder comes pre-wired.']),fontsize=10,va='top',linespacing=1.45)
 fig.savefig(OUT+'AL00017_B22_Flare_lamp_cable_path.png',dpi=110); print('ok',H)

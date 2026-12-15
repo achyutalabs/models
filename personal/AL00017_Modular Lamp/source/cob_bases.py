@@ -27,7 +27,7 @@ def base(shape,h):
     body+=tube(LEDGE_T,foot-1.2,foot-WALL-LEDGE_W,0)^outer
     # 45 deg support cone under the top deck, then the collar bore
     rin=max(r for r,z in prof if z>h-WALL-1)
-    fil=rev([(29,h-WALL-(rin+4-29)),(29,h),(rin+4,h),(rin+4,h-WALL)])^outer
+    fil=rev([(29,h-WALL-(rin+4-29)),(rin+4,h-WALL),(rin+4,h),(29,h)])^outer   # CCW (was CW -> revolved to nothing: 6 mm flat overhang under the deck)
     body+=fil
     body-=cyl(h+5,29,h-60)
     # collar
@@ -55,6 +55,7 @@ def base(shape,h):
         pl-=cyl(1.2,6.5,-0.2).translate((x,y,0)) if False else Manifold()
     pl-=Manifold.cube((8,20,5)).translate((-4,-foot-5,-1))
     pl+= tube(1.2,22,20.5,3)                                                  # locating ring for steel washers (Ø40)
+    body=body.trim_by_plane((0,0,1),0.0)   # flat foot
     return body,pl,foot
 if __name__=='__main__':
     for k in ['Bun','Column','Flare','Twin']:

@@ -27,7 +27,7 @@ def base(shape,h):
     body+=tube(LEDGE_T,foot-1.2,foot-WALL-LEDGE_W,0)^outer
     # 45 deg support cone under the top deck, then the collar bore
     rin=max(r for r,z in prof if z>h-WALL-1)
-    fil=rev([(29,h-WALL-(rin+4-29)),(29,h),(rin+4,h),(rin+4,h-WALL)])^outer
+    fil=rev([(29,h-WALL-(rin+4-29)),(rin+4,h-WALL),(rin+4,h),(29,h)])^outer   # CCW (was CW -> revolved to nothing: 6 mm flat overhang under the deck)
     body+=fil
     body-=cyl(h+5,29,h-60)
     # collar
