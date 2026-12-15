@@ -6,7 +6,7 @@ from shapes import revolve, cr
 from bases3 import N, H
 from coupon import cyl, tube, rev, sector_box, female_bayonet, lugs, SEG
 OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
-CW=4.5; WALL=2.4; LEDGE_W=7; LEDGE_T=5; COLLAR=22
+CW=4.5; PIN_A=(90,210,330); TURN=25; WALL=2.4; LEDGE_W=7; LEDGE_T=5; COLLAR=22
 def to_man(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices,np.float32),tri_verts=np.asarray(t.faces,np.uint32)))
 def to_tri(m):
     me=m.to_mesh(); return trimesh.Trimesh(np.array(me.vert_properties)[:,:3],np.array(me.tri_verts))
@@ -42,18 +42,19 @@ def base(shape,h):
     # USB cable U-slot at the rear (-y) foot
     body-=Manifold.cube((CW,40,7)).translate((-CW/2,-foot-10,-1))   # cable U-slot, open at the bottom edge
     body-=cyl(9,3.5,-1).translate((0,0,0)) if False else Manifold()
-    # heat-set insert holes (M3, Ø4.0 x 4.5)
-    rs=foot-WALL-LEDGE_W/2
-    for a in (90,210,330):
-        body-=cyl(5.5,2.0,-1).translate((rs*np.cos(np.radians(a)),rs*np.sin(np.radians(a)),0))
-    # bottom plate
+    # TWIST-LOCK bottom plate (no screws): 3 L-slots in the inner wall of the foot ledge, 3 pins on spigot segments of the plate.
+    # assembled frame: base foot at z=0, plate disc z -3..0. Locked pins at 90/210/330 deg; insert at +25 deg, turn -25 (same sense as the shade).
+    ri=foot-WALL-LEDGE_W            # ledge inner radius
+    for a in PIN_A:
+        body-=sector_box(ri-0.2,ri+1.8,-1,3.4,a+TURN-6,a+TURN+6)        # vertical entry, open at the bottom
+        body-=sector_box(ri-0.2,ri+1.8,1.2,3.4,a-6,a+TURN+6)            # horizontal leg (pin turns from a+TURN to a)
+        body+=sector_box(ri+1.1,ri+1.9,1.2,3.4,a+11.5,a+13)              # click bump: pin (outer r ri+1.4) presses 0.3 past it
+    # bottom plate (plate frame: disc z0..3, its top = base z0)
     pl=cyl(3,foot-1.5,0)
-    for a in (90,210,330):
-        x,y=rs*np.cos(np.radians(a)),rs*np.sin(np.radians(a))
-        pl-=cyl(5,1.7,-1).translate((x,y,0))
-        pl-=Manifold.cylinder(1.9,3.6,1.7,48).translate((x,y,-0.01))   # countersink on the underside (screw from below)
-        pl-=cyl(1.2,6.5,-0.2).translate((x,y,0)) if False else Manifold()
-    pl-=Manifold.cube((CW,20,5)).translate((-CW/2,-foot-5,-1))
+    for a in PIN_A:
+        pl+=sector_box(ri-2.4,ri-0.2,3,3+4.6,a-15,a+15)                  # spigot segment inside the ledge hole (0.2/side, proven gap)
+        pl+=sector_box(ri-0.6,ri+1.4,3+1.5,3+3.0,a-4,a+4)                # pin
+    pl-=Manifold.cube((CW,20,5)).translate((-CW/2,-foot-5,-1))   # cable notch at -y (locked pose)
     # strain relief: cable weaves round 3 posts (S-path) before reaching the slot
     yb=-(foot-WALL-LEDGE_W-8)
     for x,y in ((-6,yb),(6,yb+14),(-6,yb+28)):
