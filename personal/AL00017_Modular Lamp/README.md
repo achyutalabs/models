@@ -10,7 +10,7 @@ Ribbed modular table lamp: 4 shades x 4 bases, two light families (COB 5 V USB, 
 ## Interface (all parts)
 - Collar Ø70 x 22 tall, Ø58 bore, ledge 3 mm below the top (opening Ø52), 45° top chamfer.
 - Cup / disc Ø57.5 (0.25 mm per side), 3 anti-twist tabs into 3 ledge notches at 90/210/330°.
-- B22 cup v6: disc 3 mm flush with the collar top, 6 rim crush bumps (snug). Goldmedal holder red ring (Ø35.5, ~3 tall) sits flat on a shoulder in a Ø36 pocket with 3 ribs; body in a Ø32.9 guide with 3 ribs to Ø32.4; full 9 mm side slot so the plug cable slides in from the side.
+- B22 cup v6: disc 3 mm flush with the collar top, 6 rim crush bumps (snug). Goldmedal holder red ring (Ø35.5, ~3 tall) sits flat on a shoulder in a Ø36 pocket with 3 ribs; body in a Ø32.9 guide with 3 ribs to Ø32.1; full 9 mm side slot so the plug cable slides in from the side.
 - Shade: 45° seat cone on the chamfer, skirt Ø70.8 over the collar, 3 pins in 3 L-slots: drop on, turn 25° clockwise (click) to lock.
 - Bulb: G45 golf B22 fits all shades; A60 fits Stack only. LED bulbs only, ≤9 W.
 

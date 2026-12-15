@@ -19,7 +19,7 @@ for a in range(0,360,60):
 for a in (30,150,270+40):
     g+=sector_box(17.7,RP+0.2,-T,0,a-3,a+3)               # ring crush ribs -> Ø35.4
 for a in (60,180,330):
-    g+=sector_box(16.2,RG+0.2,-T-GL,-T,a-3,a+3)          # guide ribs -> Ø32.4 for the Ø32 body
+    g+=sector_box(16.05,RG+0.2,-T-GL,-T,a-3,a+3)          # guide ribs -> Ø32.1 for the Ø32 body (snug)
 g+=tabs(-T)
 # full-height cable slot through disc + guide
 g-=Manifold.cube((SLOT,40,40)).translate((-SLOT/2,0,-30)).rotate((0,0,SA-90))
