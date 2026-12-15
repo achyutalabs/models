@@ -87,19 +87,19 @@ sheet('M4','M4 COB disc v5  -  holds the 30 mm USB COB board in the collar','Dra
 'CLEARANCES',' Disc Ø57.6 in bore Ø58.0: 0.2/side, bumps press 0.15/side',' Tab 5.6 wide in notch 6.4: 0.4/side',' Board Ø30 in recess Ø30.6: 0.3/side (board size from listing, not measured)'],
 'AL00017_M4_COB_disc_v5_views.png',[((-45,45),(-45,45)),((-38,38),(-4,9)),((-38,38),(-4,9))])
 # ---------------- M2 shade seat
-m=load('M2_shade_seat_v3_twistlock')
+m=load('M2_shade_seat_v4_twistlock')
 def d2(T,F,S,pf,ps):
     hdim(F,-42,42,-2.2,'Ø84.0 outside at bottom',above=False)
-    hdim(F,-35.4,35.4,5.6,'Ø70.8 skirt inside (over Ø70 collar)')
+    hdim(F,-35.2,35.2,5.6,'Ø70.4 skirt inside (over Ø70 collar, 0.2/side)')
     hdim(F,-37.2,37.2,-0.2,'Ø74.4 skirt outside',above=True)
     hdim(F,-31,31,12.6,'Ø62.0 top opening')
     vdim(F,0,12,-46,'12.0 total',right=False); vdim(F,0,4.3,-29,'4.3 skirt',right=True)
-    vdim(F,0.8,2.4,30.0,'twist pin 1.6 tall, 1.2 deep',right=False)
+    vdim(F,0.8,2.4,30.0,'twist pin 1.6 tall, 1.0 deep',right=False)
     T.text(0,-48,'3 twist pins inside the skirt at 0/120/240°, 8° wide',ha='center',fontsize=8.5,color='#7030a0',fontweight='bold')
-    hdim(T,-42,42,-38,'Ø84'); hdim(T,-35.4,35.4,-4,'Ø70.8 skirt'); hdim(T,-31,31,6,'Ø62 opening')
-sheet('M2','M2 shade seat v3 (twist-lock)  -  the inside seat of every shade','Printed as shown (wide end on the bed). Sits on M1 like a hat: 45° cone rests on the collar chamfer, skirt hangs over the outside.',
+    hdim(T,-42,42,-38,'Ø84'); hdim(T,-35.2,35.2,-4,'Ø70.4 skirt'); hdim(T,-31,31,6,'Ø62 opening')
+sheet('M2','M2 shade seat (twist-lock, Ø70.4 skirt)  -  the inside seat of every shade','Printed as shown (wide end on the bed). Sits on M1 like a hat: 45° cone rests on the collar chamfer, skirt hangs over the outside.',
       m,[0.3,1.5,4.0,8.0,11.9],d2,[
-'HOW IT FITS (checked in the model)',' Rests on M1 at 1.65 above the M1 base; skirt bottom clears the flange by 0.4.',
-' Skirt Ø70.8 over collar Ø70.0: 0.4/side.',' Pins enter the 3 L-slots, turn 25° clockwise, click past the bump.',' Locked: a 0.4 mm lift hits the slot top (it cannot pull off).',
+'HOW IT FITS (checked in the model)',' NEEDS the twist-lock M1 (3 L-slots). On a plain M1 it sits 6 mm high.',' Rests on M1 at 1.65 above the M1 base; skirt bottom clears the flange by 0.4.',
+' Skirt Ø70.4 over collar Ø70.0: 0.2/side (was 0.4, too loose).',' Pins enter the 3 L-slots, turn 25° clockwise, click past the bump.',' Locked: a 0.4 mm lift hits the slot top (it cannot pull off).',
 'PRINT',' Wide end down, no supports.'],
-'AL00017_M2_shade_seat_v3_views.png',[((-52,52),(-52,52)),((-50,50),(-5,15)),((-50,50),(-5,15))])
+'AL00017_M2_shade_seat_twistlock_views.png',[((-52,52),(-52,52)),((-50,50),(-5,15)),((-50,50),(-5,15))])
