@@ -101,5 +101,5 @@ sheet('M2','M2 shade seat (twist-lock, Ø70.4 skirt)  -  the inside seat of ever
       m,[0.3,1.5,4.0,8.0,11.9],d2,[
 'HOW IT FITS (checked in the model)',' NEEDS the twist-lock M1 (3 L-slots). On a plain M1 it sits 6 mm high.',' Rests on M1 at 1.65 above the M1 base; skirt bottom clears the flange by 0.4.',
 ' Skirt Ø70.4 over collar Ø70.0: 0.2/side (was 0.4, too loose).',' Pins enter the 3 L-slots, turn 25° clockwise, click past the bump.',' Locked: a 0.4 mm lift hits the slot top (it cannot pull off).',
-'PRINT',' Wide end down, no supports.'],
+'PRINT',' Wide end down, no supports. 0.5 mm chamfer on the rim bottom edge (stops elephant foot making it tight).'],
 'AL00017_M2_shade_seat_twistlock_views.png',[((-52,52),(-52,52)),((-50,50),(-5,15)),((-50,50),(-5,15))])
