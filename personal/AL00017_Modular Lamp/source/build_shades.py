@@ -13,12 +13,12 @@ def rv(p):
     return rev(p if a>0 else p[::-1])
 def seat(rim):
     # main 45 deg seat cone (rests on the collar chamfer) runs down to the bed; a second cone under it
-    # carries the locating skirt (Ø70.8, drops over the collar wall). Both join a floor ring at the rim.
+    # carries the locating skirt (Ø70.4, proven by M2 v4 print, drops over the collar wall). Both join a floor ring at the rim.
     t=1.6
     R=rim+5
     main=rv([(31,36),(31,36+t),(R,67+t-R),(R,67-R)])
-    low=rv([(35.4,25.6),(37.2,25.4),(R,62.6-R),(R,61-R)])
-    skirt=rv([(35.4,25.6),(37.2,25.4),(37.2,30.6),(35.4,32.4)])
+    low=rv([(35.2,25.6),(37.2,25.4),(R,62.6-R),(R,61-R)])
+    skirt=rv([(35.2,25.6),(37.2,25.4),(37.2,30.6),(35.2,32.4)])
     p=(main+low+skirt)^cyl(80,R,0)
     p+=tube(t,R,59,0)
     return p
