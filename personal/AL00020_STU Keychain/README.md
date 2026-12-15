@@ -1,4 +1,4 @@
-# AL00017 STU Keychain (for dad)
+# AL00020 STU Keychain (for dad)
 
 - Red, one piece: 65 x 25 x 5 mm, 4 mm ring hole in a 9 mm round lug at the top left of the S.
 - Font: DejaVu Serif Bold (bracketed slab serifs). Letters squeezed to 89% width to hit 65 mm with the lug. Letters overlap at the serifs with 0.8 mm fillets so it is one solid piece.

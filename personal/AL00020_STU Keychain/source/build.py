@@ -48,7 +48,7 @@ mb=shape.bounds; print('sx',round(sx,3),'size',round(mb[2]-mb[0],2),round(mb[3]-
 shape=affinity.translate(shape,-mb[0],-mb[1])
 m=trimesh.creation.extrude_polygon(shape,5.0)
 print(m.is_watertight,m.bounds)
-m.export('AL00017_STU Keychain_red.stl')
+m.export('AL00020_STU Keychain_red.stl')
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig,ax=plt.subplots(figsize=(10,4.5))
 for g in getattr(shape,'geoms',[shape]):
