@@ -27,7 +27,7 @@ def base(shape,h):
     body+=tube(LEDGE_T,foot-1.2,foot-WALL-LEDGE_W,0)^outer
     # 45 deg support cone under the top deck, then the collar bore
     rin=max(r for r,z in prof if z>h-WALL-1)
-    fil=rev([(29,h-WALL-(rin+4-29)),(rin+4,h-WALL),(rin+4,h),(29,h)])^outer   # CCW (was CW -> revolved to nothing: 6 mm flat overhang under the deck)
+    fil=rev([(29,h-WALL),(foot+6,h-WALL-(foot+6-29)),(foot+6,h),(29,h)])^outer   # 45 deg cone grows INWARD from the shell wall up to the deck (old one started as a floating ring at r29)
     body+=fil
     body-=cyl(h+5,29,h-60)
     # collar
