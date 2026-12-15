@@ -9,7 +9,7 @@ import numpy as np
 R=28.8                     # disc Ø57.6 + 6 crush bumps to Ø58.3 (bore Ø58): snug, the C-slot lets it spring
 T=3.0                      # disc 3 thick: fills the collar above the ledge, top flush with collar top (z=0)
 RP=18.0                    # ring pocket Ø36.0, 3 ribs to Ø35.4
-RG=16.45; GO=19.6; GL=13; RD=1.6   # ring 1.5 thick (measured) -> pocket 1.6 deep; body straight 23 long -> guide 13 below the disc   # lower guide bore Ø32.9 for the body, 10 long, its top = the flat shoulder for the ring
+RG=16.45; GO=19.6; GL=6.6; RD=1.6   # ring 1.5 thick (measured) -> pocket 1.6 deep; body 23 below ring INCLUDING taper (straight ~9 from photo) -> guide grips 8 mm of the straight part   # lower guide bore Ø32.9 for the body, 10 long, its top = the flat shoulder for the ring
 SLOT=9.0; SA=270           # full-height side slot for the cable, between the key tabs (90/210/330)
 g=tube(T,R,RP,-T)
 g+=tube(GL+T-RD,GO,RG,-T-GL)       # guide, its top face at -RD = flat ring shoulder
