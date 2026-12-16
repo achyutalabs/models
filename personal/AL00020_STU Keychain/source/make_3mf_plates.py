@@ -49,7 +49,7 @@ mats = ''.join(f'<base name="slot{i + 1}" displaycolor="{c}FF"/>' for i, c in en
 model = ('<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" '
          'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
          'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">'
-         '<metadata name="Application">BambuStudio-01.09.00.00</metadata>'
+         '<metadata name="Application">BambuStudio-02.00.00.95</metadata>'
          '<metadata name="BambuStudio:3mfVersion">1</metadata>'
          f'<metadata name="Title">{spec["title"]}</metadata><resources>'
          f'<basematerials id="1">{mats}</basematerials>' + '\n'.join(mesh_objs) + '\n'.join(comp_objs) +
