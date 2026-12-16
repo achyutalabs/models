@@ -1,5 +1,5 @@
 import cv2, numpy as np, trimesh, manifold3d as mf
-from shapely.geometry import Polygon
+from shapely.geometry import Polygon, Point
 c=np.load('work/c2.npy'); h=np.load('work/h.npy'); CX,CY,R,S,pxmm=np.load('work/geom.npy')
 BASE=2.0; RAD=50.0
 names={0:'white',1:'red',2:'yellow',3:'green'}
@@ -42,7 +42,11 @@ for k,nm in names.items():
         m=(c==k)&(h>=t-1e-4)
         if m.sum()==0: prev=t; continue
         m=cv2.dilate(m.astype(np.uint8),k3)&(c>=0)
-        parts+=slab(polys(m),prev,t); prev=t
+        m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,k3)
+        from shapely.ops import unary_union
+        P=unary_union(polys(m)).buffer(0.03,join_style=2).buffer(-0.025,join_style=2)
+        P=P.intersection(Point(0,0).buffer(RAD-0.001,resolution=256))
+        parts+=slab([P],prev,t); prev=t
     acc=mf.Manifold.batch_boolean([to_mf(p) for p in parts],mf.OpType.Add)
     mm=acc.to_mesh(); tm=trimesh.Trimesh(mm.vert_properties[:,:3],mm.tri_verts)
     tm.export(f'out/stl/AL00016_Dads Badge_{nm}.stl')
