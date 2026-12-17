@@ -43,7 +43,7 @@ The hood is directly over the orb, so neither the bulb nor the orb can be lifted
 - `make_3mf_plates.py` (from dads-badge/source) builds the plates from `spec.json`.
 
 ## Body slicer settings (Bambu Studio), updated 2026-12-17 after the prototype print
-Printer profile: your **P1S**, not X1C. Your first slice came out at 640 g and 10 h; 454 g of that was 15 % sparse infill.
+Process profile: "0.20mm Standard @BBL X1C" (Bambu Studio has no separate P1S profile here; it works on the P1S). For slicing, use **AL00024_Cove Lamp_LIGHT.3mf**: same dimensions, the body mesh is reduced to 150k triangles so Bambu does not hang. Your first slice came out at 640 g and 10 h; 454 g of that was 15 % sparse infill.
 - Layer height **0.20 mm**. Add **Variable layer height > Adaptive > Smooth** on the body so the dome top gets thin layers. At 0.28 the dome showed stair-step rings.
 - **Sparse infill: Lightning, 10 %.** Expect about 250-300 g and roughly 5.5-6 h (re-slice to confirm).
 - Wall loops 3, top shell layers 5, bottom shell layers 4. Seam position **Back**.
