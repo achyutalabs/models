@@ -1,4 +1,12 @@
-# AL00021 MacBook Stand (own design) - v3 universal Swoop riser
+# AL00021 MacBook Stand (own design) - v4 universal Swoop riser (lightened)
+
+## v4 changes (2026-12-17)
+- 130 mm wide (was 150). 4 slot windows in the rear foot, 3 in the rest arm; ends pointed at 45 deg in the print direction, so no bridges or supports. Solid side rails 24 mm carry the bumpers and felt.
+- Full logo 110 x 23 mm on the front foot; rear icon removed.
+- Solid volume 545 cm3 (v3 723). Expected ~280 g and ~4.5 h at 0.24 Draft, 3 walls, 15 % adaptive cubic (v3 sliced at 357 g / 5h39m).
+- Re-verified (mockups/verify_v4.txt): fit and tilt unchanged, tipping 3.8-4.8 N, arm stress 5.4 MPa counting only the rails (PLA ~40).
+- Felt: put the felt strips on the arm's two side rails.
+
 
 Learned from: Yohann wood stand (web page), MakerWorld ergonomic riser, X laptop stand, Impossible laptop stand v2 (Maruthi's uploaded files).
 

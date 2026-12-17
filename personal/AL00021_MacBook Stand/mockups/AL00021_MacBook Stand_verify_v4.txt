@@ -1,0 +1,10 @@
+Stand [250.  139.3 130. ] mm (P1S bed 256), est 353 g at 4 walls/15%, foot x 0..250, tilt 20.0 deg
+Air 13 (M2-M5)       hits stand: NO | clearance 0.99 mm | COM 140-180 mm back, arm 205 | lip load 0.0 N | stand tips back only above 4.2 N at screen top | hinge 155 mm up
+Air 15               hits stand: NO | clearance 0.99 mm | COM 154-199 mm back, arm 205 | lip load 0.0 N | stand tips back only above 3.8 N at screen top | hinge 163 mm up
+Air M1 / Intel 2020  hits stand: NO | clearance 0.99 mm | COM 138-178 mm back, arm 205 | lip load 0.0 N | stand tips back only above 4.5 N at screen top | hinge 159 mm up
+Pro 13               hits stand: NO | clearance 0.99 mm | COM 138-178 mm back, arm 205 | lip load 0.0 N | stand tips back only above 4.7 N at screen top | hinge 158 mm up
+Pro 14               hits stand: NO | clearance 0.99 mm | COM 144-185 mm back, arm 205 | lip load 0.0 N | stand tips back only above 4.8 N at screen top | hinge 161 mm up
+Pro 16 Intel 2019    hits stand: NO | clearance 0.99 mm | COM 160-206 mm back, arm 205 | lip load 0.0 N | stand tips back only above 4.2 N at screen top | hinge 170 mm up
+Pro 16 (M1-M5)       hits stand: NO | clearance 0.99 mm | COM 161-207 mm back, arm 205 | lip load 0.2 N | stand tips back only above 4.3 N at screen top | hinge 172 mm up
+Arm worst case (Pro 16 all weight at tip): 5.4 MPa vs PLA ~40 MPa | slope load on front wall 7.2 N
+Top lip reaches 2.5 mm onto the laptop (trackpad at 4.4-4.6 mm)
