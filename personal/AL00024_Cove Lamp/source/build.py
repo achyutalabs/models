@@ -17,11 +17,11 @@ R_ORB = 55.0 * K                 # 53.35 orb outer radius (Ø106.7)
 CZ = 136.0 * K - 4.0             # 127.9 orb centre height (after the 4 mm bottom trim)
 ZC = 45.0                        # collar top = top of the B22 cup disc = top of the holder's red ring
 BULB_TOP = ZC + 119.0            # measured: red ring top -> bulb glass top 119 (Maruthi)
-R_CH = 29.2                      # chamber Ø58.4: cup (Ø57.6 + bumps Ø58.3) slides up from below
-R_LIP = 26.0                     # lip opening Ø52 (same as the proven collar ledge)
-R_BULB = 33.0                    # bulb passage Ø66 (bulb Ø59 + 3.5/side)
+R_CH = 33.2                      # chamber Ø66.4: bulb (Ø59) + holder + wide cup (Ø66, bumps Ø66.6) go in together from below
+R_LIP = 31.5                     # lip opening Ø63: bulb Ø59 passes 2/side, cup disc Ø66 stops on it (1.5 bearing)
+R_BULB = 31.5                    # bulb passage Ø62: only the bulb cap/neck (≤Ø45) is ever this low; leaves a 3.5 mm floor under the skirt
 OPEN = 32.0                      # orb openings Ø64 top + bottom (bulb Ø59 passes; keeps overhang ≤ 53°)
-SK_O, SK_I, SK_H = 34.0, 32.0, 6.0   # orb skirt Ø68 x Ø64, 6 tall: drops into the seat recess
+SK_O, SK_I, SK_H = 34.0, 31.5, 6.0   # orb skirt Ø68 x Ø62 (3 wall): bulb Ø59 passes 1.5/side, sits on a 3 mm floor ring
 R_REC = 34.5                     # seat recess Ø69 (0.5/side, proven drop-in clearance)
 GROOVE_W, GROOVE_H = 5.0, 5.0    # underside cable groove (cable 3.5-4)
 SLOT = 5.0                       # spacer cable slot
@@ -50,7 +50,7 @@ body -= rev([(R_LIP + 1.6, ZC - 0.01), (R_CH, ZC - 0.01), (R_CH, ZC), (R_LIP + 1
 body -= rev([(R_CH - 0.01, ZC - 0.01), (R_CH, ZC - 0.01), (R_LIP + 1.6, ZC + 1.6), (R_LIP + 1.6, ZC + 1.6)]) if False else Manifold()
 body -= CrossSection([[(R_LIP + 1.6, ZC), (R_CH, ZC), (R_LIP + 1.6, ZC + R_CH - R_LIP - 1.6)]]).revolve(SEG)  # 45° shoulder
 # underside cable groove to the back (+Y)
-body -= Manifold.cube((GROOVE_W, 200, GROOVE_H)).translate((-GROOVE_W / 2, 0, -1))
+body -= Manifold.cube((GROOVE_W, 200, GROOVE_H + 1)).translate((-GROOVE_W / 2, 0, -1))   # real 5 x 5 above the bed
 body_t = save(body, 'Body')
 
 # ---------- orb shade ----------
@@ -89,9 +89,9 @@ orb_t = save(o, 'Orb_shade')
 
 # ---------- spacer (holds the cup up from below, stands on the table) ----------
 H_SP = ZC - 3.0 - 0.2                                     # 0.2 short of the floor so the lamp never rocks on it
-sp = cyl(H_SP, 28.8) - cyl(H_SP + 2, 23.5, -1)
+sp = cyl(H_SP, 33.0) - cyl(H_SP + 2, 23.5, -1)
 for a in range(30, 360, 60):
-    sp += Manifold.cube((3, 1.4, H_SP - 6)).translate((-1.5, 28.0, 3)).rotate((0, 0, a))   # crush bumps to Ø58.8 -> snug
+    sp += Manifold.cube((3, 1.4, H_SP - 6)).translate((-1.5, 32.0, 3)).rotate((0, 0, a))   # 6 bumps to Ø66.8: 0.2/side squeeze in the Ø66.4 chamber
 sp -= Manifold.cube((SLOT, 40, H_SP + 4)).translate((-SLOT / 2, 0, -2))                       # cable slot (faces the groove at +Y)
 sp -= rev([(28.3, -0.01), (29.5, -0.01), (29.5, 1.2), (28.3, 0)]) if False else Manifold()
 sp_t = save(sp, 'Spacer')
@@ -99,6 +99,14 @@ sp_t = save(sp, 'Spacer')
 # ---------- proven B22 cup (Lamp 1 B22_cup_final, no tabs) placed for checks ----------
 cup = trimesh.load('/mnt/project-files/modular-lamp/Lamp 1 - Column B22 (blue base, white shade)/stl/B22_cup_final.stl')
 print('cup extents', np.round(cup.extents, 2), 'bounds z', np.round(cup.bounds[:, 2], 2))
-cup.export(f'{OUT}/B22_cup.stl')
+cupM = to_man(cup)                                         # printed orientation: disc top on the bed (z 0..3)
+cupM -= cyl(8, 40, 3.0) - cyl(10, 20.5, 2)                  # remove the 3 anti-twist tabs of the Lamp 1 cup (no key notches here)
+ring = cyl(3.0, 33.0, 0) - cyl(5, 28.5, -1)
+for a in range(30, 360, 60):
+    ring += Manifold.cube((3, 0.7, 3.0)).translate((-1.5, 32.6, 0)).rotate((0, 0, a))   # bumps to Ø66.6 in the Ø66.4 chamber (slides, C-slot springs)
+ring -= Manifold.cube((4.0, 40, 10)).translate((-2.0, 0, -2))                          # extend the proven 4 mm cable slot (+Y) through the ring
+ring -= CrossSection([[(32.6, -0.01), (34, -0.01), (34, 1.4), (32.6, 0)]]).revolve(SEG)  # 0.4 chamfer on the bed edge (elephant foot)
+cupW = cupM + ring
+save(cupW, 'B22_cup_wide')
 np.save(f'{OUT}/params.npy', dict(ZC=ZC, CZ=CZ, R_ORB=R_ORB, z_rec=z_rec, BULB_TOP=BULB_TOP, seat_z=seat_z))
 print('ZC', ZC, 'bulb top', BULB_TOP, 'orb top opening z', round(CZ + np.sqrt(R_ORB**2 - OPEN**2), 1), 'z_rec', round(z_rec, 1))
