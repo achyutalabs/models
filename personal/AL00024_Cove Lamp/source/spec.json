@@ -1,0 +1,6 @@
+{"title":"AL00024 Cove Lamp","filaments":["#86BFE3","#F4A3A8"],
+ "plates":[
+  {"name":"1 Body (sky blue, tree supports under hood)","objects":[{"name":"Cove body","at":[128,128],"parts":[{"name":"Body","stl":"out/Body.stl","slot":1}]}]},
+  {"name":"2 Orb shade (pink)","objects":[{"name":"Orb shade","at":[128,128],"parts":[{"name":"Orb shade","stl":"out/Orb_shade.stl","slot":2}]}]},
+  {"name":"3 B22 cup + spacer (sky blue)","objects":[{"name":"B22 cup","at":[90,128],"parts":[{"name":"B22 cup","stl":"out/B22_cup.stl","slot":1}]},
+                                              {"name":"Spacer","at":[170,128],"parts":[{"name":"Spacer","stl":"out/Spacer.stl","slot":1}]}]}]}
