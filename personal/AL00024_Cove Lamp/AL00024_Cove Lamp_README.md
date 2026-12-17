@@ -49,7 +49,7 @@ Printer profile: your **P1S**, not X1C. Your first slice came out at 640 g and 1
 - Wall loops 3, top shell layers 5, bottom shell layers 4. Seam position **Back**.
 - **Supports:** Tree (auto), threshold 30°, "On build plate only" **OFF** (some hood supports have to stand on the cove floor).
   - **Top interface layers 3**, interface spacing **0.2 mm**, top Z distance **0.2 mm**. The prototype used 0, and the hood underside came out droopy and stringy.
-  - Best result: if you have PETG, use it as the "Support/raft interface" filament (Support > Filament for supports). PLA does not bond to PETG, so the underside peels clean.
+  - Supports and interface are both PLA (same filament as the body). No PETG interface: on this curved hood every layer would need an AMS swap, adding 1-2 h and purge waste.
   - Peel the supports slowly from the back of the cove toward the front lip, not by levering on the lip.
 - Fuzzy Skin: Contour, thickness 0.3, point distance 0.8 (turn it off for quick test prints).
 - Don't use 0 % infill: the inside ceiling of the dome would have nothing under it.
