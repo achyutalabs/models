@@ -1,7 +1,8 @@
 """AL00024 Cove lamp (D, matched to Vesse Studios' Cove, personal use only) at 97 %: body + orb shade + spacer; reuses the proven B22 cup."""
 import numpy as np, trimesh, os, sys
 from manifold3d import Manifold, Mesh, CrossSection
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cove/out'; os.makedirs(OUT, exist_ok=True)
+SHELL = os.environ.get('SHELL_BODY') == '1'
+OUT = sys.argv[1] if len(sys.argv) > 1 else ('/home/claude/cove/out_shell' if SHELL else '/home/claude/cove/out'); os.makedirs(OUT, exist_ok=True)
 SEG = 192; K = 0.97
 def to_man(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
 def to_tri(m):
@@ -33,6 +34,10 @@ body = to_man(raw)
 TRIM = 4.0                                               # cut the rounded bottom edge: flat footprint ~125 x 120
 body = (body ^ Manifold.cube((400, 400, 400)).translate((-200, -200, TRIM))).translate((0, 0, -TRIM))
 raw = to_tri(body)
+if SHELL:                                                # hollow 2.0 mm shell, self-supporting inside (hollow.py)
+    cav = trimesh.load('/home/claude/cove/D_cavity_raw.stl'); cav.apply_scale(K)
+    body -= to_man(cav).translate((0, 0, -TRIM))
+    print('shell: cavity removed', round(cav.volume / 1000, 1), 'cm3')
 zs_orb_open = CZ - np.sqrt(R_ORB**2 - OPEN**2)        # where the sphere meets the Ø64 opening
 # seat: find body surface height at the centre (ray down from orb centre)
 loc, _, _ = raw.ray.intersects_location([[0, 0, CZ]], [[0, 0, -1]])

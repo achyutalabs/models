@@ -1,0 +1,66 @@
+[1] OK  P1S height: 248.4 <= 256 
+[1] OK  bulb top below orb top opening: 144.7 < 170.6 
+[1] OK  bulb widest (Ø46 @z121.7) to orb inner wall: 27.0 mm 
+[1] OK  bulb Ø46 up through lip / passage / orb skirt (all Ø63): 8.5/side 
+[1] OK  wide cup Ø66 (+bumps 66.6) in chamber Ø66.4: 0.20/side, bumps -0.10/side (C-slot springs) 
+[1] OK  wide cup disc Ø66 bears on lip Ø63: 1.5 mm ring 
+[1] OK  proven cup Ø57.6 inside the added ring (bore Ø57): fused overlap 0.3/side 
+[1] OK  spacer bumps Ø66.8 in chamber Ø66.4: 0.20/side squeeze (cup v7 proven 0.15/side) 
+[1] OK  spacer height vs floor->cup underside: 41.8 vs 42.0 (0.2 short) 
+[1] OK  spacer ID Ø47 vs cup guide OD Ø39.2 / holder Ø32: 3.9 / 7.5 per side 
+[1] OK  holder ring Ø35.5 vs cup pocket Ø36 (proven): 0.25/side 
+[1] OK  holder sleeve Ø32 through lip Ø63: 15.5/side 
+[1] OK  cable Ø4 in 5x5 groove and 5 mm spacer slot: 0.5/side 
+[1] OK  skirt Ø68 in recess Ø69: 0.5/side (proven drop-in) 
+[1] OK  skirt bearing ring (floor Ø63..Ø69 under skirt Ø63..Ø68): 2.5 mm wide 
+[1] OK  orb sphere to body (carve R+4): 4.0 mm by construction 
+[2] OK  body height: 248.41 
+[2] OK  body footprint: 151.3 x 170.2 
+[2] OK  chamber radius @z10: 33.20 (want 33.2) 
+[2] OK  chamber top radius @z44.5: 33.20 (want 33.2) 
+[2] OK  lip radius @z46: 31.50 (want 31.5) 
+[2] OK  bulb passage radius @z60: 31.50 (want 31.5) 
+[2] OK  recess radius @z76: 34.50 (want 34.5) 
+[2] OK  recess floor height: 74.0 (want 73.9) 
+[2] OK  orb skirt bottom: 73.91 (want 73.91) 
+[2] OK  orb skirt @z74.9: r 31.50..34.00 (want 31.5..34) 
+[2] OK  orb skirt @z78.9: r 31.50..34.00 (want 31.5..34) 
+[2] OK  orb equator outer max / inner min (ribs 1.8 + wall 1.2): 53.35 / 50.35 
+[2] OK  orb top: 170.61 
+[2] OK  spacer height: 41.80 
+[2] OK  spacer ID/OD (+bumps): 46.99 / 66.87 
+[2] OK  cup = proven final cup (57.6 x 9.6): [57.6  57.87  9.6 ] 
+[2] OK  cup ring pocket Ø / guide bore Ø: 35.39 / 32.39 (proven: ribs Ø35.4 in pocket Ø36 / guide Ø32.4) 
+[2] OK  orb worst step per 0.2 layer: 0.239 mm (= 50°) 
+[2] OK  hood lip thickness 2/5/10 mm from tip: 16.8, 21.0, 29.5 mm 
+[3] OK  body x orb overlap: 0.00 mm3 
+[3] OK  body x spacer overlap: 137.99 mm3 (intended: snug crush bumps only)
+[3] OK  body x cup overlap: 4.81 mm3 (intended: snug crush bumps only)
+[3] OK  body x holder overlap: 0.00 mm3 
+[3] OK  body x bulb overlap: 0.00 mm3 
+[3] OK  body x cable overlap: 0.00 mm3 
+[3] OK  orb x bulb overlap: 0.00 mm3 
+[3] OK  spacer x cup overlap: 0.00 mm3 
+[3] OK  spacer x holder overlap: 0.00 mm3 
+[3] OK  spacer x cable overlap: 0.00 mm3 
+[3] OK  cup x bulb overlap: 0.00 mm3 
+[3] OK  orb x cup overlap: 0.00 mm3 
+[3] OK  orb skirt rests on recess floor: skirt bottom 73.91 = floor 74.00 
+[3] OK  cup disc top = lip underside: 45.00 = 45.00 
+[3] OK  spacer top under cup disc: gap 0.20 mm 
+[3] OK  bulb pushed up from below vs body: 0.00 mm3 
+[3] OK  holder pushed up from below vs body: 0.00 mm3 
+[3] OK  cup pushed up from below vs body: 91.1 mm3 (only its 6 crush bumps, 0.1 mm, sliding 130 mm)
+[3] OK  bulb+holder+cup pushed up from below vs orb: 0.00 mm3 
+[3] OK  tightest bulb pass: Ø59 in Ø63 = 2.0/side (printed holes ~0.2 small -> ~1.8) 
+[3] OK  orb lift-off path vs bulb (info): 0.00 mm3 
+[3] OK  orb lift-off path vs body (hood): 171248.9 mm3 (info: orb must come out FORWARD, see below)
+[3] OK  orb slide out: up 6 mm then forward: body hit 0.0 mm3 
+
+bulb top -> nearest body surface: 40.9 mm
+printed mass est: body 624 g, orb 48 g; CG [  0.   23.4 108.3]
+[3] OK  tip angle front: 32.9° 
+[3] OK  tip angle back: 26.2° 
+[3] OK  tip angle side: 29.2° 
+
+RESULT: 61 OK, 0 problems: []

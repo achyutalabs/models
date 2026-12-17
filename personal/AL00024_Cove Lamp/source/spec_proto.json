@@ -1,0 +1,4 @@
+{"title":"AL00024 Cove Lamp 50% shape prototype","filaments":["#86BFE3","#F4A3A8"],
+ "plates":[{"name":"50% shape prototype","objects":[
+  {"name":"Proto body 50% (sky blue)","at":[90,128],"parts":[{"name":"Body 50%","stl":"out_proto/Proto50_body.stl","slot":1}]},
+  {"name":"Proto orb 50% (pink)","at":[190,128],"parts":[{"name":"Orb 50%","stl":"out_proto/Proto50_orb.stl","slot":2}]}]}]}

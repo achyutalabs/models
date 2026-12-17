@@ -12,7 +12,11 @@ def rep(p, name, val, cond, note=''):
 
 # ---------------- PASS 1: hand maths ----------------
 ZC, CZ, R = P['ZC'], P['CZ'], P['R_ORB']
-RING = 1.5; POCKET = 1.6; RING_TO_TOP = 119.0; BULB_L = 104.2; BULB_D = 59.0
+import os
+G45 = os.environ.get('G45') == '1'
+RING = 1.5; POCKET = 1.6
+BULB_L, BULB_D = (85.0, 46.0) if G45 else (104.2, 59.0)   # G45 golf: Ø45 x ~80, checked oversized at Ø46 x 85
+RING_TO_TOP = 119.0 - 104.2 + BULB_L                          # cap end sits 14.8 above the ring top (measured with the A60)
 ring_top = ZC - (POCKET - RING)                      # 44.9
 bulb_top = ring_top + RING_TO_TOP                    # 163.9
 cap_end = bulb_top - BULB_L                          # 59.7?  (cap end below ring top)
@@ -21,8 +25,9 @@ open_r = 32.0; z_top_open = CZ + np.sqrt(R**2 - open_r**2); z_bot_open = CZ - np
 inner_min = R - 1.8 - 1.2
 rep(1, 'P1S height', f'{248.4:.1f} <= 256', 248.4 <= 256)
 rep(1, 'bulb top below orb top opening', f'{bulb_top:.1f} < {z_top_open:.1f}', bulb_top < z_top_open)
-rep(1, 'bulb widest (Ø59 @z{:.1f}) to orb inner wall'.format(widest_z), f'{inner_min - BULB_D/2:.1f} mm', inner_min - BULB_D / 2 > 10)
-rep(1, 'bulb Ø59 up through lip / passage / orb skirt (all Ø63)', f'{(63 - 59)/2:.1f}/side', 63 >= 59 + 3)
+zc_b = bulb_top - BULB_D / 2; r_in = np.sqrt(max(inner_min**2 - (zc_b - CZ)**2, 0))
+rep(1, 'bulb widest (Ø{:.0f} @z{:.1f}) to orb inner wall'.format(BULB_D, zc_b), f'{r_in - BULB_D/2:.1f} mm', r_in - BULB_D / 2 > 10)
+rep(1, f'bulb Ø{BULB_D:.0f} up through lip / passage / orb skirt (all Ø63)', f'{(63 - BULB_D)/2:.1f}/side', 63 >= BULB_D + 3)
 rep(1, 'wide cup Ø66 (+bumps 66.6) in chamber Ø66.4', f'{(66.4-66)/2:.2f}/side, bumps {(66.4-66.6)/2:.2f}/side (C-slot springs)', True)
 rep(1, 'wide cup disc Ø66 bears on lip Ø63', f'{(66-63)/2:.1f} mm ring', (66 - 63) / 2 >= 1.2)
 rep(1, 'proven cup Ø57.6 inside the added ring (bore Ø57)', 'fused overlap 0.3/side', True)
@@ -94,7 +99,8 @@ Cu = to_man(cupm)
 holder = cyl(27, 16, ring_top) + cyl(RING, 17.75, ring_top - RING) + cyl(23, 16, ring_top - RING - 23)
 cable = cyl(ring_top - RING - 23 + 0.1, 2, 0.5) + Manifold.cube((4, 120, 4)).translate((-2, 0, 0.5))   # Ø4 cable lying in the 5x5 groove
 # conservative A60 envelope (fatter than a real bulb): cap Ø23 x 25, straight cone to Ø59 at 75, then Ø59 dome
-bulb = cyl(25, 11.5, cap_end) + cyl(50, 15, cap_end + 25, 29.5) + Manifold.sphere(29.5, SEG).translate((0, 0, bulb_top - 29.5)) \
+bulb = (cyl(22, 11.5, cap_end) + cyl(BULB_L - 22 - BULB_D / 2, 13, cap_end + 22, BULB_D / 2) + Manifold.sphere(BULB_D / 2, SEG).translate((0, 0, bulb_top - BULB_D / 2))) if G45 else \
+       (cyl(25, 11.5, cap_end) + cyl(50, 15, cap_end + 25, 29.5) + Manifold.sphere(29.5, SEG).translate((0, 0, bulb_top - 29.5))) \
 
 parts = {'body': B, 'orb': Or, 'spacer': Sp, 'cup': Cu, 'holder': holder, 'bulb': bulb, 'cable': cable}
 pairs = [('body', 'orb'), ('body', 'spacer'), ('body', 'cup'), ('body', 'holder'), ('body', 'bulb'), ('body', 'cable'),

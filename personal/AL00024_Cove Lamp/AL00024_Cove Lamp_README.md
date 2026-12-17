@@ -11,7 +11,7 @@ A shell-shaped table lamp: a sculpted body curls over a ribbed, glowing orb shad
 ## Parts (one 3MF with 3 plates: `AL00024_Cove Lamp.3mf`)
 | Plate | Part | Colour | Approx. filament | Notes |
 |---|---|---|---|---|
-| 1 | Body | Sky blue | ~620 g | **Tree supports** under the hood and cove roof only. 3 walls, 10-15 % gyroid. Fuzzy Skin = Contour (thickness 0.3, point distance 0.8) for the sand look. |
+| 1 | Body | Sky blue | ~250-300 g (Lightning) | See *Body slicer settings* below. **Tree supports** under the hood only. |
 | 2 | Orb shade | Pink | ~48 g | Prints upright on its skirt, **no supports**. The steepest overhang is 50°, at the openings. Use 0.12-0.16 mm layers and slow overhangs. |
 | 3 | Wide B22 cup + spacer | Sky blue | ~95 g | This is the proven "B22 cup (final)" from AL00017 (ribs Ø35.4, guide Ø32.4, 4 mm cable slot), with its key tabs removed and a Ø66 rim added. It prints disc-down. The spacer prints upright. No supports. |
 
@@ -20,7 +20,8 @@ PLA+: set 220-225 °C, or use a PLA+ profile. Don't use Generic PLA temps.
 ## Bought parts (same as AL00017, already measured)
 - Goldmedal B22 pendant holder, pre-wired 5 m cable. Measured: sleeve Ø32 x 27, red ring Ø35.3-35.5 x 1.5, body Ø32 x 23.
 - B22 A60 LED bulb, 104.2 long, Ø59. Ring top to bulb top is 119 mm.
-- **Use an LED bulb of 7 W or less, warm white. Never use incandescent.** The bulb top sits 22 mm under the PLA hood.
+- **Bulb choice (2026-12-17): G45 golf B22 LED** (about Ø45 x 80), warm white, 5 W or less. It goes in the same way. The A60 still fits too: it sits 22 mm under the hood, so keep it to 7 W or less. Never use incandescent.
+- G45 check, `AL00024_triple_check_G45.txt`: 61 OK, 0 problems. There is 8.5 mm per side through the Ø63 openings, 27 mm to the orb wall and 41 mm to the hood. The glass centre is 6 mm below the orb centre.
 
 ## How it goes together (everything goes in from underneath; the plug never passes a hole)
 The hood is directly over the orb, so neither the bulb nor the orb can be lifted straight up. That's why the light goes in from below.
@@ -41,17 +42,20 @@ The hood is directly over the orb, so neither the bulb nor the orb can be lifted
 - `source/build.py` scales it to 97% and cuts the chamber, lip, recess and groove. It also builds the orb, the spacer and the wide cup.
 - `make_3mf_plates.py` (from dads-badge/source) builds the plates from `spec.json`.
 
-## Fit test first (about 1.5 h, ~80 g): `fit-test/AL00024_Cove Lamp_fit test.3mf`
-- **T1, body coupon (blue):** the real chamber Ø66.4, lip Ø63, passage, Ø69 recess and 5 x 5 groove, cut at the same sizes as the body.
-- **T2, orb skirt ring (pink):** the bottom 10 mm of the orb.
-- **T3, short spacer (blue):** the first 12 mm of the spacer.
-- **Wide B22 cup:** the real part, which you can keep and use.
+## Body slicer settings (Bambu Studio)
+Your first slice came out at 640 g and 10 h. 454 g of that was 15 % sparse infill inside a solid-modelled body.
+- **Sparse infill: Lightning, 10 %.** It only builds infill under the top surfaces and inside ceilings, so expect about 250-300 g and roughly 5.5-6 h (re-slice to confirm).
+- Wall loops 3, top shell layers 5, bottom shell layers 4. Layer height 0.2 mm.
+- Supports: Tree (auto), threshold 30°, and turn off "on build plate only" so supports can also stand on the seat inside the cove. They are only needed under the hood, z 173-190 (about 83 cm²).
+- Fuzzy Skin: Contour, thickness 0.3, point distance 0.8.
+- Don't use 0 % infill: the inside ceiling of the dome would have nothing under it.
 
-Check these:
-1. The holder sits in the cup with the red ring in the pocket.
-2. With the bulb in the holder, the cup slides up into T1 from below and stops on the lip, and the bulb passes through the lip.
-3. T3 pushes into T1 snugly.
-4. T2 drops into T1's recess from the top.
-5. The cable lies flat in the groove.
+## Overhang check (source/overhang.py, layer by layer at 0.2 mm)
+- Hood underside (z 173-190): needs tree supports. This is the only big area.
+- Lip under the cup (1.7 mm ring at z 45) and the roof of the cable groove (5 mm bridge): fine without supports.
+- I also tried a hollow model (source/hollow.py: 2 mm shell with self-supporting 45° inside ceilings). It checked fine, but it would print at about 500 g, which is heavier than Lightning infill, so the solid file plus Lightning is the recommended way.
 
-If all five pass, print the full body.
+## 50 % shape prototype (prototype-50pct/)
+- A body and orb at half size, with no hardware: 76 x 85 x 124 mm. It is about 320 cm³ modelled, so about 40-60 g with Lightning infill.
+- Use the same settings as the body, with tree supports under the hood.
+- It lets you check the look, the hood overhang and Fuzzy Skin before the full print. The orb wall stays 1.2 mm, so it is printable at this size.
