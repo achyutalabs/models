@@ -1,0 +1,2 @@
+{"title":"AL00024 Cove Lamp 50% prototype (one piece)","filaments":["#F4A3A8"],
+ "plates":[{"name":"50% prototype, one piece","objects":[{"name":"Cove 50% one piece","at":[128,128],"parts":[{"name":"Cove 50%","stl":"out_proto/Proto50_single.stl","slot":1}]}]}]}
