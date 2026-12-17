@@ -42,13 +42,18 @@ The hood is directly over the orb, so neither the bulb nor the orb can be lifted
 - `source/build.py` scales it to 97% and cuts the chamber, lip, recess and groove. It also builds the orb, the spacer and the wide cup.
 - `make_3mf_plates.py` (from dads-badge/source) builds the plates from `spec.json`.
 
-## Body slicer settings (Bambu Studio)
-Your first slice came out at 640 g and 10 h. 454 g of that was 15 % sparse infill inside a solid-modelled body.
-- **Sparse infill: Lightning, 10 %.** It only builds infill under the top surfaces and inside ceilings, so expect about 250-300 g and roughly 5.5-6 h (re-slice to confirm).
-- Wall loops 3, top shell layers 5, bottom shell layers 4. Layer height 0.2 mm.
-- Supports: Tree (auto), threshold 30°, and turn off "on build plate only" so supports can also stand on the seat inside the cove. They are only needed under the hood, z 173-190 (about 83 cm²).
-- Fuzzy Skin: Contour, thickness 0.3, point distance 0.8.
+## Body slicer settings (Bambu Studio), updated 2026-12-17 after the prototype print
+Printer profile: your **P1S**, not X1C. Your first slice came out at 640 g and 10 h; 454 g of that was 15 % sparse infill.
+- Layer height **0.20 mm**. Add **Variable layer height > Adaptive > Smooth** on the body so the dome top gets thin layers. At 0.28 the dome showed stair-step rings.
+- **Sparse infill: Lightning, 10 %.** Expect about 250-300 g and roughly 5.5-6 h (re-slice to confirm).
+- Wall loops 3, top shell layers 5, bottom shell layers 4. Seam position **Back**.
+- **Supports:** Tree (auto), threshold 30°, "On build plate only" **OFF** (some hood supports have to stand on the cove floor).
+  - **Top interface layers 3**, interface spacing **0.2 mm**, top Z distance **0.2 mm**. The prototype used 0, and the hood underside came out droopy and stringy.
+  - Best result: if you have PETG, use it as the "Support/raft interface" filament (Support > Filament for supports). PLA does not bond to PETG, so the underside peels clean.
+  - Peel the supports slowly from the back of the cove toward the front lip, not by levering on the lip.
+- Fuzzy Skin: Contour, thickness 0.3, point distance 0.8 (turn it off for quick test prints).
 - Don't use 0 % infill: the inside ceiling of the dome would have nothing under it.
+- The cove floor gets support marks, but the orb covers it once assembled.
 
 ## Overhang check (source/overhang.py, layer by layer at 0.2 mm)
 - Hood underside (z 173-190): needs tree supports. This is the only big area.
