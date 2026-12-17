@@ -1,0 +1,6 @@
+{"title":"AL00024 Cove Lamp fit test","filaments":["#86BFE3","#F4A3A8"],
+ "plates":[{"name":"Fit test (about 1 h)","objects":[
+  {"name":"T1 body coupon (chamber, lip, recess, groove)","at":[70,70],"parts":[{"name":"T1","stl":"out/fit/T1_body_coupon.stl","slot":1}]},
+  {"name":"T2 orb skirt ring","at":[180,70],"parts":[{"name":"T2","stl":"out/fit/T2_orb_skirt.stl","slot":2}]},
+  {"name":"T3 spacer (short)","at":[70,180],"parts":[{"name":"T3","stl":"out/fit/T3_spacer_short.stl","slot":1}]},
+  {"name":"Wide B22 cup (real part)","at":[180,180],"parts":[{"name":"Cup","stl":"out/B22_cup_wide.stl","slot":1}]}]}]}

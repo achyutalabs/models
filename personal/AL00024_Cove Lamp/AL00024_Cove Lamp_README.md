@@ -40,3 +40,18 @@ The hood is directly over the orb, so neither the bulb nor the orb can be lifted
 - `source/cove_d.py` traces the side silhouette from the reference photo and builds the body with an SDF and marching cubes.
 - `source/build.py` scales it to 97% and cuts the chamber, lip, recess and groove. It also builds the orb, the spacer and the wide cup.
 - `make_3mf_plates.py` (from dads-badge/source) builds the plates from `spec.json`.
+
+## Fit test first (about 1.5 h, ~80 g): `fit-test/AL00024_Cove Lamp_fit test.3mf`
+- **T1, body coupon (blue):** the real chamber Ø66.4, lip Ø63, passage, Ø69 recess and 5 x 5 groove, cut at the same sizes as the body.
+- **T2, orb skirt ring (pink):** the bottom 10 mm of the orb.
+- **T3, short spacer (blue):** the first 12 mm of the spacer.
+- **Wide B22 cup:** the real part, which you can keep and use.
+
+Check these:
+1. The holder sits in the cup with the red ring in the pocket.
+2. With the bulb in the holder, the cup slides up into T1 from below and stops on the lip, and the bulb passes through the lip.
+3. T3 pushes into T1 snugly.
+4. T2 drops into T1's recess from the top.
+5. The cable lies flat in the groove.
+
+If all five pass, print the full body.
