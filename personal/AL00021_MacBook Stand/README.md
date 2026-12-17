@@ -9,6 +9,7 @@ Learned from: Yohann wood stand (web page), MakerWorld ergonomic riser, X laptop
 - 250 x 139 x 150 mm, ~450 g at 4 walls / 15 %. Print ON ITS SIDE as placed (fits the 256 mm bed), no supports. PLA+ 220-225 C.
 - Verified in source/verify_swoop.py for 7 Mac families (output in mockups/verify_v3.txt): no contact, ~1 mm felt room, arm stress 1.7 MPa vs ~40 MPa PLA, the whole stand only tips back if the screen top is pushed with more than ~4-5 N (a laptop alone on a desk tips at ~6 N).
 - Assumptions (Apple publishes none): lid is 30-40 % of laptop mass, lid opened 90-135 deg, rubber feet are outside the central 150 mm.
+- Logo: FULL Achyuta Labs horizontal logo (icon + achyuta + LABS), 120 x 25 mm, debossed 0.8 mm into the top of the front foot, reads upright from your seat, visible under the laptop. Small icon also on the rear foot.
 - Felt: 1 mm self-adhesive felt on the arm, front wall and under the lip. 4 recesses for 10 mm bumpers.
 - Older versions: 3mf/old (v1 per-model, v2 short-cradle universal: do not print v2).
 

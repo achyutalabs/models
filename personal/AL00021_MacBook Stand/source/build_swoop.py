@@ -8,6 +8,7 @@ UNIVERSAL_T = 16.8   # thickest current MacBook (Pro 16). One cradle fits every 
 MODELS = {  # Apple-published thickness (mm), width, depth, weight kg  (apple.com/macbook-air/compare)
   'air13': (11.3, 304.1, 215.0, 1.24), 'air15': (11.5, 340.4, 237.6, 1.51),
   'pro14': (15.5, 312.6, 221.2, 1.62), 'pro16': (16.8, 355.7, 248.1, 2.16)}
+FRONT_LOGO_X, FRONT_LOGO_D, FOOT_T = 207.0, 0.8, 7.0
 W, EDGE, LOGO_D, BUMP_D, BUMP_H = 150.0, 2.0, 0.6, 10.4, 1.5
 
 def profile(model):
@@ -42,6 +43,15 @@ def body(model):
     lm = lm.rotate([-90, 0, 0]).rotate([0, 90, 0])     # icon in XZ plane, extruded along +y
     b = lm.bounding_box(); lm = lm.translate([70 - (b[0] + b[3]) / 2, 7 - LOGO_D - b[1], W / 2 - (b[2] + b[5]) / 2])
     m = m - lm
+    # FULL Achyuta Labs horizontal logo (120 x 25.4 mm) debossed into the top of the front foot,
+    # reading from the user's seat. Free foot top there: x 168..250 (neck ends at 165).
+    lh = trimesh.load('logoH.stl')
+    R = np.array([[0, -1, 0], [0, 0, 1], [-1, 0, 0]], float)      # logo x -> -z, logo y -> -x, extrude -> +y
+    V = np.asarray(lh.vertices) @ R.T
+    hm = mf.Manifold(mf.Mesh(vert_properties=V.astype(np.float32), tri_verts=np.array(lh.faces, np.uint32)))
+    b = hm.bounding_box()
+    hm = hm.translate([FRONT_LOGO_X - (b[0] + b[3]) / 2, FOOT_T - FRONT_LOGO_D - b[1], W / 2 - (b[2] + b[5]) / 2])
+    m = m - hm
     # recesses for 4 self-adhesive 10 mm bumpers on the desk face (y = 0)
     for x in (14, 236):
         for z in (16, W - 16):

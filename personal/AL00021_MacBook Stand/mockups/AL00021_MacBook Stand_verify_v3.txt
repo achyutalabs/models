@@ -1,4 +1,4 @@
-Stand [250.  139.3 150. ] mm (P1S bed 256), est 451 g at 4 walls/15%, foot x 0..250, tilt 20.0 deg
+Stand [250.  139.3 150. ] mm (P1S bed 256), est 452 g at 4 walls/15%, foot x 0..250, tilt 20.0 deg
 Air 13 (M2-M5)       hits stand: NO | clearance 0.99 mm | COM 140-180 mm back, arm 205 | lip load 0.0 N | stand tips back only above 4.6 N at screen top | hinge 155 mm up
 Air 15               hits stand: NO | clearance 0.99 mm | COM 154-199 mm back, arm 205 | lip load 0.0 N | stand tips back only above 4.1 N at screen top | hinge 163 mm up
 Air M1 / Intel 2020  hits stand: NO | clearance 0.99 mm | COM 138-178 mm back, arm 205 | lip load 0.0 N | stand tips back only above 4.8 N at screen top | hinge 159 mm up
