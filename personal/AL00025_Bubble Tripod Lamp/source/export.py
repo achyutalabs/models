@@ -8,6 +8,7 @@ put('globe',trimesh.load(S+'asm_globe.stl'),'globe (white)')
 h=trimesh.load(S+'asm_horn.stl'); h.apply_transform(trimesh.transformations.rotation_matrix(np.pi,[1,0,0])); put('horn',h,'horn insert (white, flange down)')
 put('base',trimesh.load(S+'asm_base.stl'),'base')
 f=trimesh.load(S+'asm_foot1.stl'); f.apply_transform(np.linalg.inv(fr[0])); put('foot',f,'foot (joint face down, print 3)')
+c=trimesh.load(S+'asm_cap1.stl'); c.apply_transform(np.linalg.inv(fr[0])); put('cap',c,'foot screw cover cap (print 3)')
 put('pin',trimesh.load(S+'asm_pin.stl'),'pin 5mm (print 6)')
 put('ring',trimesh.load(S+'asm_ring.stl'),'ring sleeve')
 pl=trimesh.load(S+'asm_plate.stl'); lg=trimesh.load(S+'asm_plate_logo.stl'); z0=pl.bounds[0,2]

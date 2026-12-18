@@ -45,7 +45,7 @@
    ]
   },
   {
-   "name": "3 Feet x3 + pins x6 (colour)",
+   "name": "3 Feet x3 + pins x6 + screw caps x3 (colour)",
    "objects": [
     {
      "name": "foot 1",
@@ -169,6 +169,48 @@
       {
        "name": "pin",
        "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_pin 5mm (print 6).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "screw cap 1",
+     "at": [
+      226,
+      150
+     ],
+     "parts": [
+      {
+       "name": "cap",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_foot screw cover cap (print 3).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "screw cap 2",
+     "at": [
+      226,
+      162
+     ],
+     "parts": [
+      {
+       "name": "cap",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_foot screw cover cap (print 3).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "screw cap 3",
+     "at": [
+      226,
+      174
+     ],
+     "parts": [
+      {
+       "name": "cap",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_foot screw cover cap (print 3).stl",
        "slot": 2
       }
      ]

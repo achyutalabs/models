@@ -70,7 +70,9 @@ RF,FH,ZF=30.0,78.0,30.0; FEET=(90,210,330); PIN_D=5.0; PIN_HOLE=5.5; PIN_SP=7.0
 d=np.hypot(FH,ZB-ZF); xf=(d**2+RF**2-RB**2)/(2*d); rcut=np.sqrt(RF**2-xf**2)
 P.update(RF=RF,FH=FH,ZF=ZF,FEET=FEET,d_centres=d,xf=xf,joint_r=rcut)
 footT=ribbed_ball(RF,36,1.6,0)
-feet=[];lands=Manifold(); holes=Manifold(); cuts=[]
+feet=[];lands=Manifold(); holes=Manifold(); cuts=[]; bosses=Manifold(); caps=[]; holes_foot=[]
+BOSS_R,BOSS_D=11.0,13.0; INS_HOLE,INS_DEP=4.2,8.0; CLR,SEAT,CB_D,HEAD_H,CAP_R=3.4,10.0,6.6,3.0,3.15; FLOOR=2.0; PAD_D,PAD_DEP=13.0,1.0
+P.update(BOSS_R=BOSS_R,BOSS_D=BOSS_D,INS_HOLE=INS_HOLE,INS_DEP=INS_DEP,SCREW_CLR=CLR,SCREW_SEAT=SEAT,CBORE_D=CB_D,HEAD_H=HEAD_H,CAP_R=CAP_R,FOOT_FLOOR=FLOOR,PAD_D=PAD_D,PAD_DEP=PAD_DEP,SCREW='M3x16 socket head')
 for a in FEET:
     ar=np.radians(a); cF=np.array([FH*np.cos(ar),FH*np.sin(ar),ZF]); cB=np.array([0,0,ZB])
     u=(cB-cF)/d                                   # from foot centre toward base centre
@@ -85,7 +87,7 @@ for a in FEET:
     f=to_man(footT).translate(tuple(cF))
     half=Manifold.cube((200,200,200),True).translate((0,0,100)).transform(M4[:3,:4])    # foot side of plane
     f=f^half
-    f=f-slab(-50,1.0)                             # 1 mm flat floor pad
+    f=f-slab(-50,FLOOR)                           # flat floor pad (2 mm cut -> ~O21 pad for the bumper)
     # land on base: fill base outer solid on the base side of the plane, 4 mm deep, within the joint circle
     land=Manifold.cylinder(5.5,rcut-0.3,rcut-0.3,96).translate((0,0,-5)).transform(M4[:3,:4])   # solid pad behind the joint face
     lands+=land
@@ -94,12 +96,27 @@ for a in FEET:
         hp=pp+Rm[:,0]*s*PIN_SP
         hole=Manifold.cylinder(24,PIN_HOLE/2,PIN_HOLE/2,48).translate((0,0,-12))
         M5=M4.copy(); M5[:3,3]=hp; holes+=hole.transform(M5[:3,:4])
+    # SCREW joint (no glue): M3 heat-set insert in a solid boss in the base, M3x16 socket screw from the foot outside
+    T=lambda m: m.transform(M4[:3,:4])
+    boss=T(Manifold.cylinder(BOSS_D,BOSS_R,BOSS_R,96).translate((0,0,-BOSS_D)))
+    boss=Manifold.batch_hull([boss,boss.translate((0,0,-45))])^emb      # vertical walls down to the shell: no overhang printed upright
+    bosses+=boss
+    holes+=T(Manifold.cylinder(INS_DEP+0.01,INS_HOLE/2,INS_HOLE/2,48).translate((0,0,-INS_DEP)))      # insert hole (base side)
+    holes+=T(Manifold.cylinder(SEAT+0.02,CLR/2,CLR/2,48).translate((0,0,-0.01)))                      # clearance (foot)
+    holes+=T(Manifold.cylinder(80,CB_D/2,CB_D/2,64).translate((0,0,SEAT)))                           # counterbore to the outside
+    capc=T(Manifold.cylinder(80,CAP_R,CAP_R,64).translate((0,0,SEAT+HEAD_H+1.0)))
+    for k in range(3):
+        an=np.radians(k*120); capc+=T(Manifold.cylinder(80,0.45,0.45,16).translate(((CAP_R-0.15)*np.cos(an),(CAP_R-0.15)*np.sin(an),SEAT+HEAD_H+1.0)))
+    caps.append(to_man(footT).translate(tuple(cF))^capc)
+    # anti-slip: recess for a self-adhesive silicone bumper under the floor pad
+    c2=cF[:2]; holes_foot.append(cyl(PAD_DEP+FLOOR,PAD_D/2,0,96).translate((c2[0],c2[1],0)))
     feet.append((a,f,M4))
-base=base+lands
+base=base+lands+bosses
 for c in cuts: base=base-c
 base=(base-holes)^slab(ZBOT,200)
 base=base-inner.translate((0,0,0))^slab(0,0) if False else base
-feet=[(a,f-holes,M4) for a,f,M4 in feet]
+feet=[(a,f-holes-hf,M4) for (a,f,M4),hf in zip(feet,holes_foot)]
+caps=[c for c in caps]
 # ---------------- BOTTOM PLATE ----------------
 plate=cyl(3,42.0,ZBOT-3)
 for a in PIN_A:
@@ -156,7 +173,7 @@ pin=cyl(16,PIN_D/2,0,48)-rev([(PIN_D/2-0.5,16.01),(PIN_D/2+0.1,16.01),(PIN_D/2+0
 # ---------------- CUP (proven Lamp 1 part, unchanged) ----------------
 cup=to_man(trimesh.load('/tmp/bt/build/M3_B22_cup_v7_notabs.stl')).rotate((180,0,0)).translate((0,0,ZD))
 parts=dict(base=base,plate=plate,plate_logo=plate_logo,ring=ring,globe=globe,horn=horn,pin=pin,cup=cup)
-for i,(a,f,M4) in enumerate(feet): parts[f'foot{i+1}']=f
+for i,(a,f,M4) in enumerate(feet): parts[f'foot{i+1}']=f; parts[f'cap{i+1}']=caps[i]
 for k,m in parts.items():
     t=to_tri(m); t.export(f'{OUT}/stl/asm_{k}.stl'); print(k,np.round(t.bounds,1).tolist(),'wt',t.is_watertight,'vol %.1f cm3'%(t.volume/1000))
 json.dump({k:(v if not isinstance(v,np.generic) else float(v)) for k,v in P.items()},open(f'{OUT}/params.json','w'),indent=1,default=float)

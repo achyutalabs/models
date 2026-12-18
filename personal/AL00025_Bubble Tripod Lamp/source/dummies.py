@@ -14,8 +14,8 @@ red=rv([(16,ZD-1.5),(17.7,ZD-1.5),(17.7,ZD),(16,ZD)])
 bulb=rv([(0.1,ZD+12),(11,ZD+12),(11,ZD+26),(15,ZD+38),(29.5,ZD+80),(27,ZD+100),(16,ZD+115),(0.1,ZD+119)])
 def cable_path(a=150):
     ca=np.radians(a); d=np.array([np.cos(ca),np.sin(ca)]); n=np.array([-d[1],d[0]])
-    pts=[(0,0,ZD-24.5),(0,0,40),(0,0,21.5)]
-    for s,o in ((4,0),(8,0),(12,3),(16,0),(20,-3),(24,0),(36,0),(48,0),(58,0)): p=d*s+n*o; pts.append((p[0],p[1],21.5))
+    pts=[(0,0,ZD-24.5),(0,0,40),(0,0,20.6)]
+    for s,o in ((4,0),(8,0),(12,3),(16,0),(20,-3),(24,0),(36,0),(48,0),(58,0)): p=d*s+n*o; pts.append((p[0],p[1],20.6))
     p=d*75; pts.append((p[0],p[1],8)); p=d*95; pts.append((p[0],p[1],2)); p=d*140; pts.append((p[0],p[1],2))
     return np.array(pts,float)
 def tube_along(pts,r=2.0):
