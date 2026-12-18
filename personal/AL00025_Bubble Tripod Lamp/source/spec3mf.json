@@ -1,0 +1,245 @@
+{
+ "title": "AL00025 Bubble Tripod Lamp",
+ "filaments": [
+  "#F4F2EE",
+  "#8CC6E6",
+  "#222222"
+ ],
+ "plates": [
+  {
+   "name": "1 Globe (white)",
+   "objects": [
+    {
+     "name": "globe",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "globe",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_globe (white).stl",
+       "slot": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2 Base (colour)",
+   "objects": [
+    {
+     "name": "base",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "base",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_base.stl",
+       "slot": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "3 Feet x3 + pins x6 (colour)",
+   "objects": [
+    {
+     "name": "foot 1",
+     "at": [
+      60,
+      70
+     ],
+     "parts": [
+      {
+       "name": "foot",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_foot (joint face down, print 3).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "foot 2",
+     "at": [
+      140,
+      70
+     ],
+     "parts": [
+      {
+       "name": "foot",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_foot (joint face down, print 3).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "foot 3",
+     "at": [
+      100,
+      160
+     ],
+     "parts": [
+      {
+       "name": "foot",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_foot (joint face down, print 3).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "pin 1",
+     "at": [
+      190,
+      190
+     ],
+     "parts": [
+      {
+       "name": "pin",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_pin 5mm (print 6).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "pin 2",
+     "at": [
+      202,
+      190
+     ],
+     "parts": [
+      {
+       "name": "pin",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_pin 5mm (print 6).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "pin 3",
+     "at": [
+      214,
+      190
+     ],
+     "parts": [
+      {
+       "name": "pin",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_pin 5mm (print 6).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "pin 4",
+     "at": [
+      190,
+      204
+     ],
+     "parts": [
+      {
+       "name": "pin",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_pin 5mm (print 6).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "pin 5",
+     "at": [
+      202,
+      204
+     ],
+     "parts": [
+      {
+       "name": "pin",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_pin 5mm (print 6).stl",
+       "slot": 2
+      }
+     ]
+    },
+    {
+     "name": "pin 6",
+     "at": [
+      214,
+      204
+     ],
+     "parts": [
+      {
+       "name": "pin",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_pin 5mm (print 6).stl",
+       "slot": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "4 Horn + ring + bottom plate + B22 cup",
+   "objects": [
+    {
+     "name": "horn insert",
+     "at": [
+      70,
+      70
+     ],
+     "parts": [
+      {
+       "name": "horn",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_horn insert (white, flange down).stl",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "name": "ring sleeve",
+     "at": [
+      185,
+      70
+     ],
+     "parts": [
+      {
+       "name": "ring",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_ring sleeve.stl",
+       "slot": 3
+      }
+     ]
+    },
+    {
+     "name": "bottom plate",
+     "at": [
+      70,
+      185
+     ],
+     "parts": [
+      {
+       "name": "plate",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_bottom plate.stl",
+       "slot": 2
+      },
+      {
+       "name": "logo inlay",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_bottom plate logo inlay.stl",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "name": "B22 cup",
+     "at": [
+      185,
+      185
+     ],
+     "parts": [
+      {
+       "name": "cup",
+       "stl": "/tmp/bt/build/print/AL00025_Bubble Tripod Lamp_B22 cup (Lamp 1 proven, no tabs).stl",
+       "slot": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+=== PASS 1: hand maths (from the design numbers) ===
+OK   cup disc (3.0 thick) on ledge top z127.0 -> disc top flush with collar top z130.0 (same as proven Lamp 1 collar)
+OK   Goldmedal red ring top at z130.0; measured ring-top-to-bulb-top 119 -> bulb top z249.0
+OK   globe neck OD 77.0 in base lip ID 78.0: 0.50/side (rule >=0.5)
+OK   globe neck ID 73.0 over collar OD 70.0: 1.50/side
+OK   ring lower ID 83.0 over base lip OD 82.0: 0.50/side
+OK   ring upper ID 78.0 over globe neck OD 77.0: 0.50/side
+OK   bottom opening Ø66.0 lets the holder (max Ø35.5) + fingers in from below
+OK   cable U-slot 4.5 wide x 5 tall for the 3.5-4 mm Goldmedal cable
+     feet: centre distance 90.55, joint plane 21.62 from foot centre, joint face Ø41.6, pins Ø5 in Ø5.5 holes (glue)
+=== PASS 2: measured from the STL files ===
+OK   base holder ledge at z125.5: inner r26.00 (Lamp 1 ledge r26)
+OK   collar below the deck (z115): bore r29.00, outer r35.00
+OK   base lip at z134.5: r39.00-41.00
+OK   ring at z134: r41.50-44.00
+OK   ring at z142: r39.00-44.00
+OK   globe neck at z138: r36.50-38.50
+     globe rim (z278.5): inner r52.64, outer r54.27
+OK   horn spigot outer r52.00 inside globe inner r52.64 at rim: gap 0.64
+OK   plate spigot r32.80 in ledge hole r33.0: 0.20/side (Lamp 1 proven 0.2)
+OK   horn throat r30.00 (open Ø60.0)
+     globe wall (horizontal, z150-276): 1.20-1.95 mm
+=== PASS 3: collisions, insertion sweeps, printability, stability ===
+OK   assembled base x ring: overlap 0.00 mm3
+OK   assembled base x globe: overlap 0.00 mm3
+OK   assembled ring x globe: overlap 0.00 mm3
+OK   assembled globe x horn: overlap 0.00 mm3
+OK   assembled base x plate: overlap 0.00 mm3
+OK   assembled base x foot1: overlap 0.00 mm3
+OK   assembled base x foot2: overlap 0.00 mm3
+OK   assembled base x foot3: overlap 0.00 mm3
+OK   assembled globe x bulb: overlap 0.00 mm3
+OK   assembled horn x bulb: overlap 0.00 mm3
+OK   assembled ring x bulb: overlap 0.00 mm3
+OK   assembled base x holder: overlap 0.00 mm3
+OK   assembled cup x holder: overlap 0.00 mm3
+OK   assembled cup x bulb: overlap 0.00 mm3
+OK   assembled base x bulb: overlap 0.00 mm3
+OK   cup x base overlap 3.3 mm3 = the intended crush bumps only (Ø58.3 bumps in Ø58 bore)
+OK   bulb glass to horn: 13.1 mm (want >=12; LED <=9 W)
+OK   bulb glass to globe: 25.5 mm
+OK   globe lowered 150 mm onto the lamp over the fitted bulb: worst overlap 0.00 mm3
+OK   ring lowered over the bulb onto the base: worst 0.00
+OK   horn dropped into the globe: worst 0.00
+OK   holder pushed up from below through the base to its seat: worst 0.00
+OK   bulb seated in holder (no part above it while the globe is off)
+OK   plate at entry angle (+25°) lifted 30 mm into the base: worst 0.00
+OK   print base: floating islands none
+OK   print globe: floating islands none
+OK   print ring: floating islands none
+OK   print horn: floating islands none
+OK   print plate: floating islands none
+OK   print foot (joint face down): floating none
+OK   stability: est. mass 574 g, COM height 89 mm, tips over at 23.7° (want >=15°)
+     part masses (g, est.): base 174, plate 12, ring 9, globe 58, horn 14, cup 5, foot1 72, foot2 72, foot3 72
+RESULT: 48 OK, 0 problems
+=== EXTRA: overhangs in print orientation (area of down-facing surface steeper than 56° from vertical) ===
+     base: 3311 mm2 steeper than 56°; lowest at z3.4, highest z114.1
+     globe: 0 mm2 steeper than 56°; none
+     ring: 0 mm2 steeper than 56°; none
+     horn: 144 mm2 steeper than 56°; lowest at z25.9, highest z25.9
+     plate: 565 mm2 steeper than 56°; lowest at z0.6, highest z4.5
+     foot: 714 mm2 steeper than 56°; lowest at z0.4, highest z14.4
+     horn vents: throat 2827 mm2 + 36 slits ~1881 mm2 = ~4709 mm2 (plain Ø88 hole = 6082)

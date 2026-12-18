@@ -1,0 +1,50 @@
+# AL00025 Bubble Tripod Lamp
+
+Maruthi's own concept (ChatGPT image, "Bubble Tripod - playful balance"), turned into a printable lamp.
+A white globe with a wide horn-shaped vented top sits on a ribbed ball base that stands on 3 ribbed ball feet.
+
+Size: 281 mm tall, 195 mm wide (feet), globe Ø156, base Ø146.
+
+## Light
+- Normal A60 B22 LED bulb, **9 W or less** (bulb glass is 13 mm from the horn).
+- Goldmedal B22 pendant holder (the one already measured for Lamp 1) in the **proven Lamp 1 B22 cup** (no-tabs version).
+- If you change the holder later, only the cup changes. The base collar is the same Ø58 Lamp 1 collar.
+
+## Files
+- `AL00025_Bubble Tripod Lamp.3mf`: 4 plates, already in print orientation.
+  1. Globe (white)
+  2. Base (colour)
+  3. Feet x3 + pins x6 (colour)
+  4. Horn insert (white) + ring sleeve (slot 3, black by default) + bottom plate with white logo inlay + B22 cup
+- `stl/`: the same parts as single STLs, also in print orientation.
+- `drawings/`: exploded view with assembly steps, plus a section through the cable exit.
+- `AL00025_triple_check.txt`: 48 checks (hand maths, STL measurements, collision and insertion tests, floating layers, stability). All pass.
+- `source/`: build.py (all geometry), verify.py (the checks), export.py, make_3mf_plates.py.
+
+## Print notes (Bambu P1S, X1C process profile)
+- PLA+ at 220-225 °C, or a PLA+ profile (Generic PLA bonds too weakly).
+- No supports on any part.
+- **Globe:** prints on its 2 mm neck ring, so add a brim (5 mm). Use 3 walls (1.2 mm), 0.16 mm layers, and slow outer walls for the 52° lower curve. Use white for an even glow.
+- **Horn:** flange down on the bed. Its 36 slits and the open Ø60 throat let hot air out (about 4700 mm²).
+- **Base:** prints upright from its bottom ring. There is one 8 mm bridge under the top deck, and normal bridging handles it.
+- **Feet:** joint face down. Print 3.
+- **Bottom plate:** the logo is a 0.6 mm inlay on the bed side. Print it in white (slot 1) for contrast.
+
+## Assembly
+1. Glue the 3 feet on with 2 pins each (CA or epoxy). Line the foot ribs up vertically.
+2. Drop the B22 cup into the collar from the top.
+3. From below, push the holder up into the cup and slide its cable into the cup's 4 mm slot. The plug never has to pass through a hole.
+4. Lead the cable between the 3 posts on the plate and out through the 4.5 mm slot at the back-left (150°). Twist the bottom plate on (25° turn).
+5. Fit the bulb and slide the ring sleeve over the base lip.
+6. Lower the globe into the ring (its neck sits on the deck), then drop the horn into the globe top.
+
+To change the bulb, lift the globe straight off. To change the holder, twist the plate off and pull the holder down.
+
+## Key fits (all 0.5 mm per side unless noted)
+- Globe neck Ø77 in the base lip (Ø78).
+- Ring: lower part Ø83 over the base lip (Ø82), upper part Ø78 over the globe neck (Ø77).
+- Horn spigot Ø104 in the globe rim (inner Ø105.3), 0.64 mm per side.
+- Bottom plate spigots: 0.2 mm per side, the same twist-lock as the Lamp 1 Column base.
+- Feet pins Ø5 in Ø5.5 holes, glued.
+
+Stability: about 570 g. It tips only past about 24°.
