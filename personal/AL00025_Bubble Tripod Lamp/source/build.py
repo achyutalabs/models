@@ -66,13 +66,13 @@ for a in PIN_A:
 slot=Manifold.cube((60,CW,6)).translate((0,-CW/2,ZBOT-1)).rotate((0,0,CABLE_A))
 base-=slot
 # feet: R30 ribbed balls, centres 78 out, z30. Flat land on the base on the radical plane + 2 pin holes
-RF,FH,ZF=30.0,78.0,30.0; FEET=(90,210,330); PIN_D=5.0; PIN_HOLE=5.5; PIN_SP=7.0
+RF,FH,ZF=30.0,78.0,30.0; FEET=(90,210,330); PIN_D=5.0; PIN_HOLE=5.5; PIN_SP=8.5
 d=np.hypot(FH,ZB-ZF); xf=(d**2+RF**2-RB**2)/(2*d); rcut=np.sqrt(RF**2-xf**2)
 P.update(RF=RF,FH=FH,ZF=ZF,FEET=FEET,d_centres=d,xf=xf,joint_r=rcut)
 footT=ribbed_ball(RF,36,1.6,0)
-feet=[];lands=Manifold(); holes=Manifold(); cuts=[]; bosses=Manifold(); caps=[]; holes_foot=[]
-BOSS_R,BOSS_D=11.0,13.0; INS_HOLE,INS_DEP=4.2,8.0; CLR,SEAT,CB_D,HEAD_H,CAP_R=3.4,10.0,6.6,3.0,3.15; FLOOR=2.0; PAD_D,PAD_DEP=13.0,1.0
-P.update(BOSS_R=BOSS_R,BOSS_D=BOSS_D,INS_HOLE=INS_HOLE,INS_DEP=INS_DEP,SCREW_CLR=CLR,SCREW_SEAT=SEAT,CBORE_D=CB_D,HEAD_H=HEAD_H,CAP_R=CAP_R,FOOT_FLOOR=FLOOR,PAD_D=PAD_D,PAD_DEP=PAD_DEP,SCREW='M3x16 socket head')
+feet=[];lands=Manifold(); holes=Manifold(); cuts=[]; bosses=Manifold(); nut_slots=[]; caps=[]; holes_foot=[]
+BOSS_R,BOSS_D=12.5,13.0; NUT_AF,NUT_T,NUT_Z=5.5,2.4,-7.0; SLOT_W,SLOT_T=5.75,2.9; BCLR_DEP=12.0; SCREW_L=20.0; CLR,SEAT,CB_D,HEAD_H,CAP_R=3.4,10.0,6.6,3.0,3.15; FLOOR=2.0; OR_ID,OR_CS=10.0,2.0; GR_RI,GR_W,GR_DEP=5.0,1.85,1.4
+P.update(BOSS_R=BOSS_R,BOSS_D=BOSS_D,NUT_AF=NUT_AF,NUT_T=NUT_T,NUT_Z=NUT_Z,SLOT_W=SLOT_W,SLOT_T=SLOT_T,BCLR_DEP=BCLR_DEP,PIN_SP=PIN_SP,SCREW_CLR=CLR,SCREW_SEAT=SEAT,CBORE_D=CB_D,HEAD_H=HEAD_H,CAP_R=CAP_R,FOOT_FLOOR=FLOOR,OR_ID=OR_ID,OR_CS=OR_CS,GR_RI=GR_RI,GR_W=GR_W,GR_DEP=GR_DEP,SCREW="M3x20 socket head",SCREW_L=SCREW_L)
 for a in FEET:
     ar=np.radians(a); cF=np.array([FH*np.cos(ar),FH*np.sin(ar),ZF]); cB=np.array([0,0,ZB])
     u=(cB-cF)/d                                   # from foot centre toward base centre
@@ -93,25 +93,27 @@ for a in FEET:
     lands+=land
     cuts.append(Manifold.cylinder(20,rcut+4,rcut+4,96).transform(M4[:3,:4]))                       # remove the base bulge past the joint plane
     for s in (-1,1):
-        hp=pp+Rm[:,0]*s*PIN_SP
+        hp=pp+Rm[:,1]*s*PIN_SP      # pins above/below the screw (the nut slot runs sideways)
         hole=Manifold.cylinder(24,PIN_HOLE/2,PIN_HOLE/2,48).translate((0,0,-12))
         M5=M4.copy(); M5[:3,3]=hp; holes+=hole.transform(M5[:3,:4])
-    # SCREW joint (no glue): M3 heat-set insert in a solid boss in the base, M3x16 socket screw from the foot outside
+    # SCREW joint (no glue, no insert): captive M3 hex nut in a sideways slot in a solid boss, M3x20 socket screw from the foot outside
     T=lambda m: m.transform(M4[:3,:4])
     boss=T(Manifold.cylinder(BOSS_D,BOSS_R,BOSS_R,96).translate((0,0,-BOSS_D)))
     boss=Manifold.batch_hull([boss,boss.translate((0,0,-45))])^emb      # vertical walls down to the shell: no overhang printed upright
     bosses+=boss
-    holes+=T(Manifold.cylinder(INS_DEP+0.01,INS_HOLE/2,INS_HOLE/2,48).translate((0,0,-INS_DEP)))      # insert hole (base side)
+    holes+=T(Manifold.cylinder(BCLR_DEP+0.01,CLR/2,CLR/2,48).translate((0,0,-BCLR_DEP)))            # screw clearance through the boss
+    nut_slots.append(T(Manifold.cube((20,SLOT_W,SLOT_T)).translate((-3.4,-SLOT_W/2,NUT_Z-SLOT_T/2))))   # nut slides in sideways (+x), flats held by the slot walls
     holes+=T(Manifold.cylinder(SEAT+0.02,CLR/2,CLR/2,48).translate((0,0,-0.01)))                      # clearance (foot)
     holes+=T(Manifold.cylinder(80,CB_D/2,CB_D/2,64).translate((0,0,SEAT)))                           # counterbore to the outside
     capc=T(Manifold.cylinder(80,CAP_R,CAP_R,64).translate((0,0,SEAT+HEAD_H+1.0)))
     for k in range(3):
         an=np.radians(k*120); capc+=T(Manifold.cylinder(80,0.45,0.45,16).translate(((CAP_R-0.15)*np.cos(an),(CAP_R-0.15)*np.sin(an),SEAT+HEAD_H+1.0)))
     caps.append(to_man(footT).translate(tuple(cF))^capc)
-    # anti-slip: recess for a self-adhesive silicone bumper under the floor pad
-    c2=cF[:2]; holes_foot.append(cyl(PAD_DEP+FLOOR,PAD_D/2,0,96).translate((c2[0],c2[1],0)))
+    # anti-slip: groove for a 10x2 rubber O-ring under the floor pad (pinched 0.15, sticks out 0.6, no adhesive)
+    c2=cF[:2]; holes_foot.append(tube(GR_DEP+FLOOR,GR_RI+GR_W,GR_RI,0).translate((c2[0],c2[1],0)))
     feet.append((a,f,M4))
 base=base+lands+bosses
+for ns in nut_slots: base=base-ns
 for c in cuts: base=base-c
 base=(base-holes)^slab(ZBOT,200)
 base=base-inner.translate((0,0,0))^slab(0,0) if False else base

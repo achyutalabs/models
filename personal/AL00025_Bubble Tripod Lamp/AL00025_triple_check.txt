@@ -8,15 +8,20 @@ OK   ring upper ID 78.0 over globe neck OD 77.0: 0.50/side
 OK   bottom opening Ø66.0 lets the holder (max Ø35.5) + fingers in from below
 OK   cable U-slot 4.5 wide x 5 tall for the 3.5-4 mm Goldmedal cable
      feet: centre distance 90.55, joint plane 21.62 from foot centre, joint face Ø41.6, 2 Ø5 locating pins (Ø5.5 holes, no glue)
-     --- screw-on feet (replaces glue) ---
-OK   M3x16 screw: head seat 10.0 mm above the joint face -> screw tip 6.0 mm into the base, insert hole 8.0 deep (>=1 mm spare at the bottom)
-OK   thread engagement 6.0 mm covers a 4-5.7 mm long M3 heat-set insert
-OK   boss Ø22.0 x 13.0 deep around the Ø4.2 insert hole: 8.9 mm wall (melted-in insert needs >=2)
-OK   boss depth 13.0 >= insert hole 8.0 + 3 floor
+     --- screw-on feet: captive M3 nut, no glue, no heat-set insert ---
+OK   M3x20 screw: head seat 10.0 above the joint face -> tip 10.0 into the base; nut spans 5.8-8.2 deep -> screw passes the whole nut by 1.8
+OK   screw clearance hole 12.0 deep >= tip 10.0 + 1
+OK   boss 13.0 deep keeps a floor behind the screw hole
+OK   5.8 mm of solid land + boss between the joint face and the nut (the clamp load goes through it)
+OK   nut slot 5.75 wide for the 5.5 AF nut (0.25 play: flats held, nut cannot spin)
+OK   nut slot 2.9 thick for the 2.4 nut
+OK   pin hole edge to nut slot: 2.88 mm (pins sit above/below the screw)
+OK   pin hole inside the Ø25.0 boss: 1.25 mm wall
 OK   counterbore Ø6.6 for the Ø5.5 socket head + 2.5 mm hex key
-OK   pin hole edge to insert hole edge: 2.15 mm
 OK   press-in cover cap Ø6.3 + 3 crush ribs to Ø6.9 in the Ø6.6 counterbore
-OK   bumper recess Ø13.0 x 1.0 for Ø12-12.7 self-adhesive silicone bumpers
+OK   O-ring 10x2: groove inner Ø10.0 = ring ID, so it sits on the core without stretching
+OK   groove 1.85 wide for the 2.0 cord: pinched 0.15 mm so it stays in without glue
+OK   groove 1.4 deep: ring sticks out 0.6 mm below the foot (the lamp stands on the rubber)
 === PASS 2: measured from the STL files ===
 OK   base holder ledge at z125.5: inner r26.00 (Lamp 1 ledge r26)
 OK   collar below the deck (z115): bore r29.00, outer r35.00
@@ -29,10 +34,11 @@ OK   horn spigot outer r52.00 inside globe inner r52.64 at rim: gap 0.64
 OK   plate spigot r32.80 in ledge hole r33.0: 0.20/side (Lamp 1 proven 0.2)
 OK   horn throat r30.00 (open Ø60.0)
      globe wall (horizontal, z150-276): 1.21-3.28 mm
-OK   foot floor pad at z2.0: outer r11.98 (Ø24.0), recess r6.50
-OK   bumper recess Ø13.0 leaves a 5.5 mm rim on the pad
-OK   insert boss: 100.0% of a 2 mm ring around each insert hole (depth 0.5-10) is solid base
-OK   insert holes open: 0.00 mm3 of base inside the holes
+OK   O-ring groove measured r5.00-6.85 on the floor pad
+OK   floor pad Ø24.0: 5.1 mm of PLA outside the groove
+OK   M3 nut slid sideways from 16.5 mm out (in the hollow) to its seat: worst overlap 0.000 mm3, all 3 feet
+OK   nut slots stay >=1 mm inside the outer skin (volume outside: 0.000 mm3): nothing shows outside
+OK   screw holes through the boss open: 0.000 mm3
 === PASS 3: collisions, insertion sweeps, printability, stability ===
 OK   assembled base x ring: overlap 0.00 mm3
 OK   assembled base x globe: overlap 0.00 mm3
@@ -41,7 +47,7 @@ OK   assembled globe x horn: overlap 0.00 mm3
 OK   assembled base x plate: overlap 0.00 mm3
 OK   assembled base x foot1: overlap 0.00 mm3
 OK   assembled base x foot2: overlap 0.00 mm3
-OK   assembled base x foot3: overlap 0.00 mm3
+OK   assembled base x foot3: overlap -0.00 mm3
 OK   assembled globe x bulb: overlap 0.00 mm3
 OK   assembled horn x bulb: overlap 0.00 mm3
 OK   assembled ring x bulb: overlap 0.00 mm3
@@ -49,21 +55,24 @@ OK   assembled base x holder: overlap 0.00 mm3
 OK   assembled cup x holder: overlap 0.00 mm3
 OK   assembled cup x bulb: overlap 0.00 mm3
 OK   assembled base x bulb: overlap 0.00 mm3
-OK   M3x16 screw 1 x base: 0.00 mm3
-OK   M3x16 screw 1 x foot1: 0.00 mm3
-OK   M3x16 screw 1 x cap1: 0.00 mm3
+OK   seated nut 1 x base: 0.000 mm3
+OK   M3x20 screw 1 x base: 0.00 mm3
+OK   M3x20 screw 1 x foot1: 0.00 mm3
+OK   M3x20 screw 1 x cap1: 0.00 mm3
 OK   hex key path 1 straight down the counterbore is clear: 0.00 mm3
 OK   cover cap 1 x foot 1: 7.92 mm3 = only the 3 crush ribs (0.15 mm interference each, ~25 mm long)
 OK   cover cap 1 x base: 0.00
-OK   M3x16 screw 2 x base: 0.00 mm3
-OK   M3x16 screw 2 x foot2: 0.00 mm3
-OK   M3x16 screw 2 x cap2: 0.00 mm3
+OK   seated nut 2 x base: 0.000 mm3
+OK   M3x20 screw 2 x base: 0.00 mm3
+OK   M3x20 screw 2 x foot2: 0.00 mm3
+OK   M3x20 screw 2 x cap2: 0.00 mm3
 OK   hex key path 2 straight down the counterbore is clear: 0.00 mm3
 OK   cover cap 2 x foot 2: 7.92 mm3 = only the 3 crush ribs (0.15 mm interference each, ~25 mm long)
 OK   cover cap 2 x base: 0.00
-OK   M3x16 screw 3 x base: 0.00 mm3
-OK   M3x16 screw 3 x foot3: 0.00 mm3
-OK   M3x16 screw 3 x cap3: 0.00 mm3
+OK   seated nut 3 x base: 0.000 mm3
+OK   M3x20 screw 3 x base: 0.00 mm3
+OK   M3x20 screw 3 x foot3: 0.00 mm3
+OK   M3x20 screw 3 x cap3: 0.00 mm3
 OK   hex key path 3 straight down the counterbore is clear: 0.00 mm3
 OK   cover cap 3 x foot 3: 7.92 mm3 = only the 3 crush ribs (0.15 mm interference each, ~25 mm long)
 OK   cover cap 3 x base: 0.00
@@ -85,14 +94,14 @@ OK   print horn: floating islands none
 OK   print plate: floating islands none
 OK   print foot (joint face down): floating none
 OK   print cover cap (flat end down): floating none
-OK   stability: est. mass 586 g, COM height 90 mm above the table, tips over at 23.4° (want >=15°)
-     part masses (g, est.): base 182, plate 12, ring 12, globe 59, horn 15, cup 5, foot1 71, foot2 71, foot3 71, cap1 1, cap2 1, cap3 1
-RESULT: 81 OK, 0 problems
+OK   stability: est. mass 588 g, COM height 88 mm above the table, tips over at 23.9° (want >=15°)
+     part masses (g, est.): base 184, plate 12, ring 12, globe 59, horn 15, cup 5, foot1 71, foot2 71, foot3 71, cap1 1, cap2 1, cap3 1
+RESULT: 90 OK, 0 problems
 === EXTRA: overhangs in print orientation (area of down-facing surface steeper than 56° from vertical) ===
-     base: 3349 mm2 steeper than 56°; lowest at z3.4, highest z114.1
+     base: 3483 mm2 steeper than 56°; lowest at z3.4, highest z114.1
      globe: 0 mm2 steeper than 56°; none
      ring: 0 mm2 steeper than 56°; none
      horn: 143 mm2 steeper than 56°; lowest at z29.9, highest z29.9
      plate: 565 mm2 steeper than 56°; lowest at z0.6, highest z4.5
-     foot: 718 mm2 steeper than 56°; lowest at z0.4, highest z41.3
+     foot: 723 mm2 steeper than 56°; lowest at z0.4, highest z41.5
      horn vents: throat 2827 mm2 + 36 slits ~2237 mm2 = ~5065 mm2 (plain Ø88 hole = 6082)

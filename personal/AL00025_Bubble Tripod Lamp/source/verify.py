@@ -23,16 +23,21 @@ c=P['RING_UP_IR']-P['NECK_OR']; ok(c>=0.5, f"ring upper ID {2*P['RING_UP_IR']} o
 ok(2*P['LEDGE_RI']>35.5+10, f"bottom opening Ø{2*P['LEDGE_RI']} lets the holder (max Ø35.5) + fingers in from below")
 ok(P['CABLE_W']>=4.0+0.5, f"cable U-slot {P['CABLE_W']} wide x 5 tall for the 3.5-4 mm Goldmedal cable")
 L.append(f"     feet: centre distance {P['d_centres']:.2f}, joint plane {P['xf']:.2f} from foot centre, joint face Ø{2*P['joint_r']:.1f}, 2 Ø5 locating pins (Ø5.5 holes, no glue)")
-L.append('     --- screw-on feet (replaces glue) ---')
-clamp=P['SCREW_SEAT']; tip=16-clamp
-ok(tip<=P['INS_DEP']-1.0, f"M3x16 screw: head seat {clamp} mm above the joint face -> screw tip {tip} mm into the base, insert hole {P['INS_DEP']} deep (>=1 mm spare at the bottom)")
-ok(tip>=5.0, f"thread engagement {tip} mm covers a 4-5.7 mm long M3 heat-set insert")
-ok(P['BOSS_R']-P['INS_HOLE']/2>=4, f"boss Ø{2*P['BOSS_R']} x {P['BOSS_D']} deep around the Ø{P['INS_HOLE']} insert hole: {P['BOSS_R']-P['INS_HOLE']/2:.1f} mm wall (melted-in insert needs >=2)")
-ok(P['BOSS_D']>=P['INS_DEP']+3, f"boss depth {P['BOSS_D']} >= insert hole {P['INS_DEP']} + 3 floor")
+L.append('     --- screw-on feet: captive M3 nut, no glue, no heat-set insert ---')
+SL=P['SCREW_L']; clamp=P['SCREW_SEAT']; tip=SL-clamp; nz=P['NUT_Z']; nb=nz-P['NUT_T']/2; nt=nz+P['NUT_T']/2
+ok(tip>=-nb+0.5, f"M3x{SL:.0f} screw: head seat {clamp} above the joint face -> tip {tip:.1f} into the base; nut spans {-nt:.1f}-{-nb:.1f} deep -> screw passes the whole nut by {tip+nb:.1f}")
+ok(P['BCLR_DEP']>=tip+1, f"screw clearance hole {P['BCLR_DEP']} deep >= tip {tip:.1f} + 1")
+ok(P['BOSS_D']>=P['BCLR_DEP']+1, f"boss {P['BOSS_D']} deep keeps a floor behind the screw hole")
+ok(-nt>=5.0-0.01, f"{-nt:.1f} mm of solid land + boss between the joint face and the nut (the clamp load goes through it)")
+ok(P['SLOT_W']-P['NUT_AF'] in (0.25,) or 0.15<=P['SLOT_W']-P['NUT_AF']<=0.35, f"nut slot {P['SLOT_W']} wide for the 5.5 AF nut ({P['SLOT_W']-P['NUT_AF']:.2f} play: flats held, nut cannot spin)")
+ok(0.3<=P['SLOT_T']-P['NUT_T']<=0.6, f"nut slot {P['SLOT_T']} thick for the 2.4 nut")
+ok(P['PIN_SP']-2.75-P['SLOT_W']/2>=2, f"pin hole edge to nut slot: {P['PIN_SP']-2.75-P['SLOT_W']/2:.2f} mm (pins sit above/below the screw)")
+ok(P['BOSS_R']-P['PIN_SP']-2.75>=0.5, f"pin hole inside the Ø{2*P['BOSS_R']} boss: {P['BOSS_R']-P['PIN_SP']-2.75:.2f} mm wall")
 ok(P['CBORE_D']>=5.5+1.0, f"counterbore Ø{P['CBORE_D']} for the Ø5.5 socket head + 2.5 mm hex key")
-ok(7.0-2.75-P['INS_HOLE']/2>=2, f"pin hole edge to insert hole edge: {7.0-2.75-P['INS_HOLE']/2:.2f} mm")
 ok(2*P['CAP_R']<P['CBORE_D'] and 2*(P['CAP_R']-0.15+0.45)>P['CBORE_D'], f"press-in cover cap Ø{2*P['CAP_R']} + 3 crush ribs to Ø{2*(P['CAP_R']-0.15+0.45):.1f} in the Ø{P['CBORE_D']} counterbore")
-ok(P['PAD_D']>=12.7+0.3, f"bumper recess Ø{P['PAD_D']} x {P['PAD_DEP']} for Ø12-12.7 self-adhesive silicone bumpers")
+ok(abs(P['GR_RI']*2-P['OR_ID'])<0.01, f"O-ring {P['OR_ID']:.0f}x{P['OR_CS']:.0f}: groove inner Ø{2*P['GR_RI']} = ring ID, so it sits on the core without stretching")
+ok(0.1<=P['OR_CS']-P['GR_W']<=0.25, f"groove {P['GR_W']} wide for the {P['OR_CS']} cord: pinched {P['OR_CS']-P['GR_W']:.2f} mm so it stays in without glue")
+ok(0.4<=P['OR_CS']-P['GR_DEP']<=0.8, f"groove {P['GR_DEP']} deep: ring sticks out {P['OR_CS']-P['GR_DEP']:.1f} mm below the foot (the lamp stands on the rubber)")
 L.append('=== PASS 2: measured from the STL files ===')
 def ring_r(m,z):
     sec=m.slice(z).to_polygons(); rs=[np.hypot(*np.array(p).T) for p in sec]
@@ -54,19 +59,28 @@ for z in np.arange(150,276,6):
     rs=np.sort(np.concatenate(ring_r(M['globe'],z))); gw.append(rs.max()-rs.min() if len(rs) else 0)
 L.append(f"     globe wall (horizontal, z150-276): {min(gw):.2f}-{max(gw):.2f} mm")
 fr0=np.load('/tmp/bt/build/foot_frames.npy')
-fl=np.concatenate(ring_r(M['foot1'].translate((0,-P['FH'],0)),P['FOOT_FLOOR']+0.05))
-ok(True, f"foot floor pad at z{P['FOOT_FLOOR']}: outer r{fl.max():.2f} (Ø{2*fl.max():.1f}), recess r{fl.min():.2f}")
-ok(fl.max()-fl.min()>=3.0 and abs(fl.min()-P['PAD_D']/2)<0.2, f"bumper recess Ø{2*fl.min():.1f} leaves a {fl.max()-fl.min():.1f} mm rim on the pad")
-# solid material around the insert hole (annulus 0.05-2.0 mm outside the hole, depth 0.5-10) and the hole itself empty
-ri=P['INS_HOLE']/2
-ann=Manifold.cylinder(9.5,ri+2.0,ri+2.0,64).translate((0,0,-10))-Manifold.cylinder(11,ri+0.05,ri+0.05,64).translate((0,0,-10.5))
-core=Manifold.cylinder(P['INS_DEP']-0.3,ri-0.1,ri-0.1,64).translate((0,0,-P['INS_DEP']+0.2))
-fs=[];es=[]
+rs=np.concatenate(ring_r(M['foot1'].translate((0,-P['FH'],0)),P['FOOT_FLOOR']+0.05)); rs=np.sort(rs)
+inn=rs[rs<P['GR_RI']+0.5]; mid=rs[(rs>P['GR_RI']-0.3)&(rs<P['GR_RI']+P['GR_W']+0.3)]
+ok(abs(mid.min()-P['GR_RI'])<0.15 and abs(mid.max()-(P['GR_RI']+P['GR_W']))<0.15, f"O-ring groove measured r{mid.min():.2f}-{mid.max():.2f} on the floor pad")
+ok(rs.max()-(P['GR_RI']+P['GR_W'])>=3, f"floor pad Ø{2*rs.max():.1f}: {rs.max()-(P['GR_RI']+P['GR_W']):.1f} mm of PLA outside the groove")
+# nut: hex dummy (5.5 AF x 2.4) slid in sideways from the hollow to its seat; the slot must be open to the hollow and stay inside the shell
+def hexnut(af=5.5,t=2.4):
+    from manifold3d import CrossSection
+    R=af/np.sqrt(3); pts=[(R*np.cos(np.radians(30+60*k)),R*np.sin(np.radians(30+60*k))) for k in range(6)]
+    return CrossSection([pts]).extrude(t).translate((0,0,-t/2))
+nut=hexnut().rotate((0,0,30)).translate((0,0,P['NUT_Z']))     # flats facing +/-y = the slot walls
+worst=0; free_out=1e9
 for F in fr0:
-    A=ann.transform(F[:3,:4]); fs.append((A^M['base']).volume()/A.volume())
-    C=core.transform(F[:3,:4]); es.append((C^M['base']).volume())
-ok(min(fs)>0.99, f"insert boss: {100*min(fs):.1f}% of a 2 mm ring around each insert hole (depth 0.5-10) is solid base")
-ok(max(es)<0.5, f"insert holes open: {max(es):.2f} mm3 of base inside the holes")
+    for dx in np.arange(0,P['BOSS_R']+4.01,0.5):
+        v=(nut.translate((dx,0,0)).transform(F[:3,:4])^M['base']).volume(); worst=max(worst,v)
+ok(worst<0.05, f"M3 nut slid sideways from {P['BOSS_R']+4:.1f} mm out (in the hollow) to its seat: worst overlap {worst:.3f} mm3, all 3 feet")
+outer_min=P['RB']-P['RIBD']*(1-0.64)-0.05
+sl=[]
+for F in fr0:
+    sl.append((Manifold.cube((20,P['SLOT_W'],P['SLOT_T'])).translate((-3.4,-P['SLOT_W']/2,P['NUT_Z']-P['SLOT_T']/2)).transform(F[:3,:4])-Manifold.sphere(outer_min-1.0,256).translate((0,0,P['ZB']))).volume())
+ok(max(sl)<0.01, f"nut slots stay >=1 mm inside the outer skin (volume outside: {max(sl):.3f} mm3): nothing shows outside")
+scr_axis=Manifold.cylinder(P['BCLR_DEP']-0.3,P['SCREW_CLR']/2-0.1,P['SCREW_CLR']/2-0.1,48).translate((0,0,-P['BCLR_DEP']+0.2))
+e=max((scr_axis.transform(F[:3,:4])^M['base']).volume() for F in fr0); ok(e<0.05, f"screw holes through the boss open: {e:.3f} mm3")
 L.append('=== PASS 3: collisions, insertion sweeps, printability, stability ===')
 def vol(a,b): return (M[a]^M[b]).volume()
 pairs=[('base','ring'),('base','globe'),('ring','globe'),('globe','horn'),('base','plate'),('base','foot1'),('base','foot2'),('base','foot3'),
@@ -77,11 +91,13 @@ for a,b in pairs:
     ok(v<1.0, f"assembled {a} x {b}: overlap {v:.2f} mm3")
 def inF(F,m): return m.transform(F[:3,:4])
 for i,F in enumerate(fr0):
-    scr=Manifold.cylinder(16,1.5,1.5,32).translate((0,0,-(16-P['SCREW_SEAT'])))+Manifold.cylinder(P['HEAD_H'],2.75,2.75,32).translate((0,0,P['SCREW_SEAT']))
+    scr=Manifold.cylinder(P['SCREW_L'],1.5,1.5,32).translate((0,0,-(P['SCREW_L']-P['SCREW_SEAT'])))+Manifold.cylinder(P['HEAD_H'],2.75,2.75,32).translate((0,0,P['SCREW_SEAT']))
     M[f'screw{i+1}']=inF(F,scr)
     M[f'key{i+1}']=inF(F,Manifold.cylinder(70,1.3,1.3,24).translate((0,0,P['SCREW_SEAT']+1)))   # 2.5 hex key down the counterbore
+    M[f'nut{i+1}']=inF(F,nut)
+    v=(M[f'nut{i+1}']^M['base']).volume(); ok(v<0.05, f'seated nut {i+1} x base: {v:.3f} mm3')
     for o in ['base',f'foot{i+1}',f'cap{i+1}']:
-        v=(M[f'screw{i+1}']^M[o]).volume(); ok(v<0.5, f"M3x16 screw {i+1} x {o}: {v:.2f} mm3")
+        v=(M[f'screw{i+1}']^M[o]).volume(); ok(v<0.5, f"M3x{P['SCREW_L']:.0f} screw {i+1} x {o}: {v:.2f} mm3")
     v=(M[f'key{i+1}']^M[f'foot{i+1}']).volume()+(M[f'key{i+1}']^M['base']).volume(); ok(v<0.5, f"hex key path {i+1} straight down the counterbore is clear: {v:.2f} mm3")
     v=(M[f'cap{i+1}']^M[f'foot{i+1}']).volume(); ok(0<v<12, f"cover cap {i+1} x foot {i+1}: {v:.2f} mm3 = only the 3 crush ribs (0.15 mm interference each, ~25 mm long)")
     v=(M[f'cap{i+1}']^M['base']).volume(); ok(v<0.5, f"cover cap {i+1} x base: {v:.2f}")
@@ -150,7 +166,7 @@ for a in P['FEET']:
     ar=np.radians(a); cont.append([P['FH']*np.cos(ar),P['FH']*np.sin(ar)])
 cont=np.array(cont); edges=[(cont[i],cont[(i+1)%3]) for i in range(3)]
 dmin=min(abs((b-a)[0]*(com[1]-a[1])-(b-a)[1]*(com[0]-a[0]))/np.linalg.norm(b-a) for a,b in edges)
-tip=np.degrees(np.arctan(dmin/(com[2]-P['FOOT_FLOOR']+2.5))); ok(tip>=15, f"stability: est. mass {tot:.0f} g, COM height {com[2]-P['FOOT_FLOOR']+2.5:.0f} mm above the table, tips over at {tip:.1f}° (want >=15°)")   # table = foot floor - 2.5 mm bumper
+tip=np.degrees(np.arctan(dmin/(com[2]-P['FOOT_FLOOR']+(P['OR_CS']-P['GR_DEP'])))); ok(tip>=15, f"stability: est. mass {tot:.0f} g, COM height {com[2]-P['FOOT_FLOOR']+(P['OR_CS']-P['GR_DEP']):.0f} mm above the table, tips over at {tip:.1f}° (want >=15°)")   # table = foot floor - O-ring protrusion
 L.append(f"     part masses (g, est.): "+', '.join(f'{k} {v:.0f}' for k,v in mass.items()))
 L.append(f"RESULT: {sum(1 for x in L if x.startswith('OK'))} OK, {bad[0]} problems")
 open('/tmp/bt/build/triple_check.txt','w').write('\n'.join(L)); print('\n'.join(L))
