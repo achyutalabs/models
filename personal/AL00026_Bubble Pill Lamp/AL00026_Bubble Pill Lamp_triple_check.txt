@@ -1,0 +1,35 @@
+== Pass 1: hand maths
+total height = base 80.0 + ring 12.0 + gap 0.5 + shade 221.0 = 313.5 (+3 bottom plate = 316.5)
+bulb top = collar top 102.0 + 119 (measured ring->bulb top) = 221.0; below shade top by 92.5
+bulb Ø59 through seat opening Ø62 -> 1.5/side; shade skirt Ø70.4 on collar Ø70 -> 0.2/side (proven AL00017 M2 v4)
+base rib valley wall = 2.6 - 1.0 = 1.6 mm; shade per-layer wall 1.2 mm (3 lines @0.4)
+== Pass 2: STL measurements
+OK  base height 102 (80 + 22 collar) 102.0
+OK  base widest <= 145 143.0
+OK  shade fits P1S (<=256 tall, <=256 wide) [140. 140. 221.]
+OK  collar OD 70.0 at z=h+10 70.0
+OK  collar bore Ø58 at z=h+21 57.99
+OK  ring band OD 81 81.0
+OK  shade skirt ID 70.4 at z=4.5 70.38
+OK  shade seat opening Ø62 61.98
+OK  shade top opening >= Ø85 88.3
+OK  shade inner radius >= 60 from z 60 to 170 68.8
+OK  foot flat at z=0 (no undershoot) 0.0
+== Pass 3: assembly collisions
+OK  shade at entry pose drops on with no collision (sweep 30 mm) 
+OK  shade twist 0 -> -25: free except the click bump (pins press past it at -15..-21, <=1.2 mm3, proven AL00017 detent); free when locked max 1.11 mm3
+OK  locked shade blocks a 0.4 mm lift 1.31
+INFO shade floor sits 0.5 above the ring top; its weight rests on the 45 deg collar chamfer (as AL00017)
+OK  locked shade blocks 0.25 sideways shift 59.666
+OK  B22 cup sits in collar: only the 6 crush bumps (Ø58.3 in Ø58 bore, proven) touch 2.72 mm3 bumps
+OK  bulb (+0.5 oversize) clear of shade 
+OK  shade lowers over the installed bulb (sweep 250 mm) 
+OK  holder clear of base + cup (ring Ø35.5 in Ø36 pocket) 0.0
+OK  holder passes up through the deck bore from below (sweep) 
+OK  side gap glass -> shade >= 25 39.3
+OK  bottom plate at entry pose no collision 0.0
+OK  bottom plate at locked pose no collision 0.0
+OK  locked plate blocks 0.4 drop 
+OK  cable slot 4.5 wide at the back foot (cable 3.5-4) 
+OK  tips past >= 18 deg CoM z 110, tip 25.3 deg, approx mass 466 g
+== 26 OK, 0 problems
