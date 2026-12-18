@@ -33,7 +33,7 @@ a,b=radii(M['base'],125.5,20,31); ok(abs(a-26)<0.3, f"base holder ledge at z125.
 a,b=radii(M['base'],115,27,40); ok(abs(a-29)<0.2 and abs(b-35)<0.5, f"collar below the deck (z115): bore r{a:.2f}, outer r{b:.2f}")
 a,b=radii(M['base'],134.5,36,45); ok(abs(a-39)<0.2 and abs(b-41)<0.2, f"base lip at z134.5: r{a:.2f}-{b:.2f}")
 a,b=radii(M['ring'],134,30,50); ok(abs(a-41.5)<0.2 and abs(b-44)<0.2, f"ring at z134: r{a:.2f}-{b:.2f}")
-a,b=radii(M['ring'],142,30,50); ok(abs(a-39)<0.2, f"ring at z142: r{a:.2f}-{b:.2f}")
+a,b=radii(M['ring'],146,30,50); ok(abs(a-39)<0.2, f"ring at z146: r{a:.2f}-{b:.2f}")
 a,b=radii(M['globe'],138,30,45); ok(abs(a-36.5)<0.2 and abs(b-38.5)<0.2, f"globe neck at z138: r{a:.2f}-{b:.2f}")
 a,b=radii(M['globe'],P['ZM']-0.3,40,60); L.append(f"     globe rim (z{P['ZM']-0.3:.1f}): inner r{a:.2f}, outer r{b:.2f}")
 a2,b2=radii(M['horn'],P['ZM']-2,45,53); ok(a-b2>=0.4, f"horn spigot outer r{b2:.2f} inside globe inner r{a:.2f} at rim: gap {a-b2:.2f}")

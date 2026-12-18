@@ -13,13 +13,13 @@ OK   base holder ledge at z125.5: inner r26.00 (Lamp 1 ledge r26)
 OK   collar below the deck (z115): bore r29.00, outer r35.00
 OK   base lip at z134.5: r39.00-41.00
 OK   ring at z134: r41.50-44.00
-OK   ring at z142: r39.00-44.00
+OK   ring at z146: r39.00-44.00
 OK   globe neck at z138: r36.50-38.50
-     globe rim (z278.5): inner r52.64, outer r54.27
+     globe rim (z282.5): inner r52.64, outer r54.27
 OK   horn spigot outer r52.00 inside globe inner r52.64 at rim: gap 0.64
 OK   plate spigot r32.80 in ledge hole r33.0: 0.20/side (Lamp 1 proven 0.2)
 OK   horn throat r30.00 (open Ø60.0)
-     globe wall (horizontal, z150-276): 1.20-1.95 mm
+     globe wall (horizontal, z150-276): 1.21-3.28 mm
 === PASS 3: collisions, insertion sweeps, printability, stability ===
 OK   assembled base x ring: overlap 0.00 mm3
 OK   assembled base x globe: overlap 0.00 mm3
@@ -51,14 +51,14 @@ OK   print ring: floating islands none
 OK   print horn: floating islands none
 OK   print plate: floating islands none
 OK   print foot (joint face down): floating none
-OK   stability: est. mass 574 g, COM height 89 mm, tips over at 23.7° (want >=15°)
-     part masses (g, est.): base 174, plate 12, ring 9, globe 58, horn 14, cup 5, foot1 72, foot2 72, foot3 72
+OK   stability: est. mass 580 g, COM height 90 mm, tips over at 23.4° (want >=15°)
+     part masses (g, est.): base 174, plate 12, ring 12, globe 59, horn 15, cup 5, foot1 72, foot2 72, foot3 72
 RESULT: 48 OK, 0 problems
 === EXTRA: overhangs in print orientation (area of down-facing surface steeper than 56° from vertical) ===
      base: 3311 mm2 steeper than 56°; lowest at z3.4, highest z114.1
      globe: 0 mm2 steeper than 56°; none
      ring: 0 mm2 steeper than 56°; none
-     horn: 144 mm2 steeper than 56°; lowest at z25.9, highest z25.9
+     horn: 143 mm2 steeper than 56°; lowest at z29.9, highest z29.9
      plate: 565 mm2 steeper than 56°; lowest at z0.6, highest z4.5
      foot: 714 mm2 steeper than 56°; lowest at z0.4, highest z14.4
-     horn vents: throat 2827 mm2 + 36 slits ~1881 mm2 = ~4709 mm2 (plain Ø88 hole = 6082)
+     horn vents: throat 2827 mm2 + 36 slits ~2237 mm2 = ~5065 mm2 (plain Ø88 hole = 6082)

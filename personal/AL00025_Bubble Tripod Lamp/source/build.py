@@ -19,7 +19,7 @@ def sector_box(r0,r1,z0,z1,a0,a1,step=3):
     return CrossSection([o+i]).extrude(z1-z0).translate((0,0,z0))
 P={}   # every parameter, dumped for the checks
 # ---------------- key heights ----------------
-P.update(Z_DECK_TOP=130.0, Z_RIM=133.0, Z_LIP_TOP=136.0, Z_NECK_TOP=145.0)
+P.update(Z_DECK_TOP=130.0, Z_RIM=133.0, Z_LIP_TOP=136.0, Z_NECK_TOP=149.0)   # ring 16 tall (Maruthi 2026-12-18)
 # ---------------- BASE ----------------
 RB,ZB=72.0,76.0; NRIB,RIBD=72,2.2; RB_IN=RB-1.41-2.0     # groove floor R70.59, inner R68.59 -> min wall 2.0
 ZBOT=18.3; WALL_MIN=2.0

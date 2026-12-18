@@ -3,7 +3,7 @@
 Maruthi's own concept (ChatGPT image, "Bubble Tripod - playful balance"), turned into a printable lamp.
 A white globe with a wide horn-shaped vented top sits on a ribbed ball base that stands on 3 ribbed ball feet.
 
-Size: 281 mm tall, 195 mm wide (feet), globe Ø156, base Ø146.
+Size: 285 mm tall, 195 mm wide (feet), globe Ø156, base Ø146.
 
 ## Light
 - Normal A60 B22 LED bulb, **9 W or less** (bulb glass is 13 mm from the horn).
@@ -25,7 +25,7 @@ Size: 281 mm tall, 195 mm wide (feet), globe Ø156, base Ø146.
 - PLA+ at 220-225 °C, or a PLA+ profile (Generic PLA bonds too weakly).
 - No supports on any part.
 - **Globe:** prints on its 2 mm neck ring, so add a brim (5 mm). Use 3 walls (1.2 mm), 0.16 mm layers, and slow outer walls for the 52° lower curve. Use white for an even glow.
-- **Horn:** flange down on the bed. Its 36 slits and the open Ø60 throat let hot air out (about 4700 mm²).
+- **Horn:** flange down on the bed. Its 36 slits and the open Ø60 throat let hot air out (about 5050 mm²).
 - **Base:** prints upright from its bottom ring. There is one 8 mm bridge under the top deck, and normal bridging handles it.
 - **Feet:** joint face down. Print 3.
 - **Bottom plate:** the logo is a 0.6 mm inlay on the bed side. Print it in white (slot 1) for contrast.
@@ -42,7 +42,7 @@ To change the bulb, lift the globe straight off. To change the holder, twist the
 
 ## Key fits (all 0.5 mm per side unless noted)
 - Globe neck Ø77 in the base lip (Ø78).
-- Ring: lower part Ø83 over the base lip (Ø82), upper part Ø78 over the globe neck (Ø77).
+- Ring: lower part Ø83 over the base lip (Ø82), upper part Ø78 over the globe neck (Ø77). Ring sleeve is 16 mm tall (z133-149).
 - Horn spigot Ø104 in the globe rim (inner Ø105.3), 0.64 mm per side.
 - Bottom plate spigots: 0.2 mm per side, the same twist-lock as the Lamp 1 Column base.
 - Feet pins Ø5 in Ø5.5 holes, glued.
