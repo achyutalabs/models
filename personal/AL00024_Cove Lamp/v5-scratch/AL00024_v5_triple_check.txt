@@ -1,0 +1,50 @@
+[1] OK  puck Ø65.0 in printed chamber Ø66.0 (measured): 0.5/side 
+[1] OK  puck top under lip underside: 44.8 < 45.0 (0.2 gap, body stands on the table, not on the puck) 
+[1] OK  holder tip rests on solid floor: floor z 20.2 = ring bottom 43.2 - 23 (measured) 
+[1] OK  floor under holder tip (5 mm cable slot through the centre): tip sits on the floor both sides of the slot 
+[1] OK  holder sleeve Ø32 up through lip Ø63: 15.5/side 
+[1] OK  A60 top below orb top opening: 163.7 < 170.6 
+[1] OK  A60 Ø59 through lip/passage/skirt Ø63: 2.0/side 
+[1] OK  G45 top below orb top opening: 144.5 < 170.6 
+[1] OK  G45 Ø46 through lip/passage/skirt Ø63: 8.5/side 
+[2] OK  body size: [176.  191.2 249.9] 
+[2] OK  chamber r @z10: 33.20 (want 33.2) 
+[2] OK  chamber top r @z44.5: 33.20 (want 33.2) 
+[2] OK  lip r @z46: 31.50 (want 31.5) 
+[2] OK  passage r @z60: 31.50 (want 31.5) 
+[2] OK  recess r @z76: 34.50 (want 34.5) 
+[2] OK  puck size: [65.  64.9 44.8] wt True 
+[2] OK  puck ring pocket ribs (Ø35.4) @z44.0: r 17.70 
+[2] OK  puck guide bore (Ø32.4) @z30: r 16.20 
+[2] OK  puck solid below the floor (z19.2): 31.4 cm2 (full disc minus slot = 32.0) 
+[2] OK  flat footprint (z0.1 section): [133.6 155.6] area 126 cm2 
+[3] OK  [A60] body x orb: 0.00 mm3 
+[3] OK  [A60] body x puck: 0.00 mm3 
+[3] OK  [A60] body x holder: 0.00 mm3 
+[3] OK  [A60] body x bulb: 0.00 mm3 
+[3] OK  [A60] body x cable: 0.00 mm3 
+[3] OK  [A60] orb x bulb: 0.00 mm3 
+[3] OK  [A60] puck x holder: 0.34 mm3 
+[3] OK  [A60] puck x cable: 0.00 mm3 
+[3] OK  [A60] puck x bulb: 0.00 mm3 
+[3] OK  [A60] body lowered over puck+holder+bulb: body 0.00 / orb 0.00 mm3 
+    [A60] bulb top z163.7 -> hood 26.9 mm
+[3] OK  [G45] body x orb: 0.00 mm3 
+[3] OK  [G45] body x puck: 0.00 mm3 
+[3] OK  [G45] body x holder: 0.00 mm3 
+[3] OK  [G45] body x bulb: 0.00 mm3 
+[3] OK  [G45] body x cable: 0.00 mm3 
+[3] OK  [G45] orb x bulb: 0.00 mm3 
+[3] OK  [G45] puck x holder: 0.34 mm3 
+[3] OK  [G45] puck x cable: 0.00 mm3 
+[3] OK  [G45] puck x bulb: 0.00 mm3 
+[3] OK  [G45] body lowered over puck+holder+bulb: body 0.00 / orb 0.00 mm3 
+    [G45] bulb top z144.5 -> hood 45.6 mm
+[3] OK  holder pushed 0.5 down hits the puck floor/ring ledge: 363.7 mm3 
+[3] OK  orb out: up 6 then forward (G45 removed): 0.0 mm3 
+    mass est body 845 g orb 48 g, CG [ -0.   34.6 120.9], foot y -50.4..105.2 x ±66.8
+[3] OK  tip angle front: 35.1° 
+[3] OK  tip angle back: 30.3° 
+[3] OK  tip angle side: 28.9° 
+
+RESULT: 45 OK, 0 problems: []
