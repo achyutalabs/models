@@ -1,19 +1,23 @@
 == Pass 1: hand maths
-total height = base 80.0 + ring 12.0 + gap 0.5 + shade 221.0 = 313.5 (+3 bottom plate = 316.5)
-bulb top = collar top 102.0 + 119 (measured ring->bulb top) = 221.0; below shade top by 92.5
+total height = base 80.0 + ring 12.0 + gap 0.5 + shade cut at r54 212.46 + horn flange 2.1 = 307.1 (+3 plate = 310.1)
+bulb top = collar top 102.0 + 119 (measured ring->bulb top) = 221.0; horn tube end 270.1 -> 49.1 above the bulb top
+holder tip = collar top 102.0 - ring 1.5 - 23 (calipers) = 77.5; stand top 77.3 (0.2 gap)
 bulb Ø59 through seat opening Ø62 -> 1.5/side; shade skirt Ø70.4 on collar Ø70 -> 0.2/side (proven AL00017 M2 v4)
-base rib valley wall = 2.6 - 1.0 = 1.6 mm; shade per-layer wall 1.2 mm (3 lines @0.4)
+base rib valley wall = 2.6 - 1.0 = 1.6 mm; shade per-layer wall 1.6 mm (4 lines @0.4)
 == Pass 2: STL measurements
 OK  base height 102 (80 + 22 collar) 102.0
 OK  base widest <= 145 143.0
-OK  shade fits P1S (<=256 tall, <=256 wide) [140. 140. 221.]
+OK  shade fits P1S (<=256 tall, <=256 wide) [140.  140.  212.5]
 OK  collar OD 70.0 at z=h+10 70.0
 OK  collar bore Ø58 at z=h+21 57.99
 OK  ring band OD 81 81.0
 OK  shade skirt ID 70.4 at z=4.5 70.38
 OK  shade seat opening Ø62 61.98
-OK  shade top opening >= Ø85 88.3
-OK  shade inner radius >= 60 from z 60 to 170 68.8
+OK  shade rim outer Ø108 at the cut (= Tripod horn rim) 108.56
+OK  shade rim flat at z 212.46 212.46
+OK  horn = identical AL00025 part (36.95 tall, Ø108.6 flange) [108.6  108.6   36.95]
+OK  horn spigot fits the shade rim with >= 0.3/side 2.62
+OK  shade inner radius >= 60 from z 60 to 170 (1.6 wall) 68.4
 OK  foot flat at z=0 (no undershoot) 0.0
 == Pass 3: assembly collisions
 OK  shade at entry pose drops on with no collision (sweep 30 mm) 
@@ -23,13 +27,22 @@ INFO shade floor sits 0.5 above the ring top; its weight rests on the 45 deg col
 OK  locked shade blocks 0.25 sideways shift 59.666
 OK  B22 cup sits in collar: only the 6 crush bumps (Ø58.3 in Ø58 bore, proven) touch 2.72 mm3 bumps
 OK  bulb (+0.5 oversize) clear of shade 
+OK  horn seated on the shade rim, no collision 
+OK  horn drops in from above (sweep 40 mm) 
+OK  horn sits on the rim: 0.3 lower collides 
+OK  horn tube end >= 40 above the bulb top (heat) 49.1 mm; throat Ø60
+OK  air opening = Tripod Open Horn (~4700 mm2: open Ø60 throat + 36 slits) throat 2827 mm2 + slits (AL00025 calc) ~3800 total ~4700
+OK  holder rests 0.2 above the plate stand (no collision) 
+OK  holder pushed down 0.3 hits the stand (cannot slide out) 63.17
+OK  plate + stand twist 25 -> 0 under the holder: no collision 
+OK  plate + stand slide up from below at entry pose (sweep 100) 
 OK  shade lowers over the installed bulb (sweep 250 mm) 
 OK  holder clear of base + cup (ring Ø35.5 in Ø36 pocket) 0.0
 OK  holder passes up through the deck bore from below (sweep) 
-OK  side gap glass -> shade >= 25 39.3
+OK  side gap glass -> shade >= 25 38.9
 OK  bottom plate at entry pose no collision 0.0
 OK  bottom plate at locked pose no collision 0.0
 OK  locked plate blocks 0.4 drop 
 OK  cable slot 4.5 wide at the back foot (cable 3.5-4) 
-OK  tips past >= 18 deg CoM z 110, tip 25.3 deg, approx mass 466 g
-== 26 OK, 0 problems
+OK  tips past >= 18 deg CoM z 112, tip 24.9 deg, approx mass 566 g
+== 38 OK, 0 problems

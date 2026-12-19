@@ -8,7 +8,8 @@ from coupon import cyl, tube, rev, sector_box, SEG
 from keys import ledge_notches, bayonet_slots, bayonet_pins
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 WALL = 2.6; COLLAR = 22; LEDGE_W = 7; LEDGE_T = 5; CW = 4.5; PIN_A = (90, 210, 330); TURN = 25
-SH_WALL = 1.2                     # horizontal (per-layer) wall of the shade
+SH_WALL = 1.6                     # horizontal (per-layer) wall of the shade (v2: 1.2 -> 1.6, stiffer after the Cove print flexed)
+RM = 54.0                         # v2: shade cut where its outer radius is 54 = the Bubble Tripod horn rim (same horn part)
 ZC = COLLAR - RING_H - GAP        # collar top in the shade frame = 9.5
 def to_man(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
 def to_tri(m):
@@ -75,10 +76,35 @@ def shade():
     m += rv([(35.2, 0), (37.2, 0), (37.2, ZC + 33 - 37.2), (35.2, ZC + 33 - 35.2)])
     m += rv([(31, ZC + 2), (31, ZC + 2 + 1.6), (37.2, ZC + 33 - 37.2 + 1.6), (37.2, ZC + 33 - 37.2)])
     m += bayonet_pins(ZC)
-    return m
+    hi = sp[sp[:, 1] > SH_H / 2]; zc = float(np.interp(RM, hi[::-1, 0], hi[::-1, 1]))
+    return m.trim_by_plane((0, 0, -1), -zc), zc
 
+def horn(ZM):
+    # SAME horn as AL00025 Bubble Tripod (Open Horn A), parameters copied relative to its rim ZM (tripod ZM 278.8)
+    ZFL = ZM + 2.1; RFI = 47.5; RFO = 54.3; ZT = ZM - 26.8; ZTE = ZM - 30.8; RT = 30.0; HW = 2.4
+    zz = np.linspace(ZM, ZT, 40); rr = RT + (RFI - RT) * ((zz - ZT) / (ZM - ZT)) ** 1.6
+    h = rv([(RT, ZTE)] + [(r, z) for r, z in zip(rr[::-1], zz[::-1])] + [(r + HW, z) for r, z in zip(rr, zz)] + [(RT + HW, ZTE)])
+    h += rv([(RFI, ZM), (RFO, ZM), (RFO, ZFL - 1), (RFO - 1, ZFL), (RFI, ZFL)]) + tube(5.05, 52.0, 50.8, ZM - 5)
+    for k in range(36):
+        a0 = k * 10; h -= sector_box(20, 70, ZT + 3, ZM - 3.5, a0, a0 + 10 * 0.38, step=1)
+    return h
+HOLDER_TIP = B_H + COLLAR - 1.5 - 23.0    # Goldmedal: red ring flush with collar top, 1.5 thick, 23 below the ring incl. taper (calipers)
+def stand():
+    # B22 fix (Cove print 2026-12-18: holder slid down when the bulb was pushed in): a solid column on the bottom plate
+    # stops right under the holder tip, so the push goes into the plate, not the 1.5 mm ring ledge. 5 mm cable slot to the back.
+    top = HOLDER_TIP - 0.2                 # 0.2 gap; plate frame: plate top = base z0
+    c = Manifold.cylinder(top, 15, 15, 96).translate((0, 0, 3))   # plate-frame: disc z0..3, so column top = 3 + top = base z top
+    c -= Manifold.cube((5, 40, 200)).translate((-2.5, -40, -1))   # slot from the centre to -y (cable side)
+    c -= Manifold.cylinder(2, 15.5, 13.5, 96).translate((0, 0, 3 + top - 2)) - Manifold.cylinder(2, 13.49, 13.49, 96).translate((0, 0, 3 + top - 2)) if False else Manifold()
+    return c
 if __name__ == '__main__':
     body, lower, upper, pl = base()
-    save(body, 'base_full'); save(lower, 'base_body'); save(upper, 'base_ring_band'); save(pl, 'bottom_plate')
-    save(shade(), 'shade')
+    save(body, 'base_full'); save(lower, 'base_body'); save(upper, 'base_ring_band')
+    sh, zc = shade(); save(sh, 'shade'); print('shade rim z', round(zc, 2))
+    # the horn is the IDENTICAL part from AL00025 Bubble Tripod (final Open Horn A), not a copy of its code
+    import shutil; src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'horn_AL00025.stl')
+    shutil.copy(src, f'{OUT}/horn.stl')
+    ht = trimesh.load(src); ht.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0])); ht.apply_translation([0, 0, zc + 2.1 - ht.bounds[1, 2]])
+    ht.export(f'{OUT}/horn_assembled_shadeframe.stl'); print('horn (AL00025 part)', np.round(ht.extents, 2), 'flange top z', round(ht.bounds[1, 2], 2), 'tube end z', round(ht.bounds[0, 2], 2))
+    pl2 = pl + stand(); save(pl2, 'bottom_plate')
     import shutil; shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'B22_cup_final_AL00017.stl'), f'{OUT}/B22_cup.stl')
