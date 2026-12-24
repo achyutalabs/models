@@ -1,0 +1,6 @@
+{"title":"AL00016 Dads Badge v2","filaments":["#F8C81C","#C8201E","#ECE6D6","#268034"],
+ "plates":[{"name":"Badge 100mm 4-colour","objects":[{"name":"AL00016 Dads Badge v2","at":[128,128],"parts":[
+ {"name":"yellow base rim hand rays","stl":"/home/claude/badge/out/stl_v2/AL00016_Dads Badge_v2_yellow.stl","slot":1},
+ {"name":"red text ground","stl":"/home/claude/badge/out/stl_v2/AL00016_Dads Badge_v2_red.stl","slot":2},
+ {"name":"white band beads hills","stl":"/home/claude/badge/out/stl_v2/AL00016_Dads Badge_v2_white.stl","slot":3},
+ {"name":"green ring leaves text","stl":"/home/claude/badge/out/stl_v2/AL00016_Dads Badge_v2_green.stl","slot":4}]}]}]}

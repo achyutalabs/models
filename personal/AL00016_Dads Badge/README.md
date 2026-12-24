@@ -17,3 +17,7 @@ A 4-colour relief badge traced from the emblem image of the Telugu teachers' ass
 - 3mf/AL00016_Dads Badge_100mm_4colour.3mf: one object, four colour parts, slots preset.
 - stl/: one STL per colour.
 - source/: tracing + build scripts (rect -> cls -> clean2 -> heights -> mesh -> make_3mf_plates).
+
+## v2 (2026-12-24)
+- Thin red slivers (under 0.5 mm) along the outer edge of the cream band removed (source/fix_slivers.py), plus a few tiny yellow specks there. Everything else is unchanged.
+- Files: 3mf/AL00016_Dads Badge_100mm_4colour_v2.3mf and stl_v2/. v1 files are kept beside them.
