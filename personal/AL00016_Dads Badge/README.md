@@ -21,3 +21,7 @@ A 4-colour relief badge traced from the emblem image of the Telugu teachers' ass
 ## v2 (2026-12-24)
 - Thin red slivers (under 0.5 mm) along the outer edge of the cream band removed (source/fix_slivers.py), plus a few tiny yellow specks there. Everything else is unchanged.
 - Files: 3mf/AL00016_Dads Badge_100mm_4colour_v2.3mf and stl_v2/. v1 files are kept beside them.
+
+## v3 (2026-12-24), recommended
+- v2 still left hairline red strips (~0.2 mm) at the band edge, lowered to the 3.0 mm ground rather than removed. v3 removes ANY colour region thinner than 0.42 mm anywhere and fills it from its neighbours (source/fix_slivers2.py). Same-colour height steps narrower than 0.3 mm take the neighbouring height (source/fix_heights.py).
+- Files: 3mf/AL00016_Dads Badge_100mm_4colour_v3.3mf and stl_v3/. All 4 parts are watertight with 0 non-manifold edges.
