@@ -55,5 +55,14 @@ st=st-(bore+sector(BR-0.5,GR,-half,90+half,gz0,gz1)+sector(BR-0.5,GR,180-half,27
 for a in (half+6,180+half+6):
     rib=Mf.cylinder(gz1-gz0,0.7,0.7,24).translate([GR*np.cos(np.radians(a)),GR*np.sin(np.radians(a)),gz0])
     st=st+(rib^Mf.cylinder(gz1-gz0,GR,GR,128).translate([0,0,gz0]))
+# coin pockets: 2 stacks of two Rs10 coins (27 mm) lying on the table inside the open base; 4 arc clips each, tied to the front/back walls
+if P.get('COINS',0):
+    CR=27.6/2; CH=P.get('CH',3.0); yc=(-BD0/2+WF+BD0/2-W)/2
+    for cx in P['COINS']:
+        ring=Mf.cylinder(CH,CR+0.9,CR+0.9,96)-Mf.cylinder(CH+1,CR,CR,96).translate([0,0,-0.5])
+        cut=box(-3,-100,-1,3,100,CH+1).rotate([0,0,45])+box(-3,-100,-1,3,100,CH+1).rotate([0,0,-45])
+        arcs=ring   # full ring, tied to the front and back walls
+        ties=box(-0.45,-BD0/2,0,0.45,BD0/2,CH)-Mf.cylinder(CH+1,CR,CR,96).translate([0,0,-0.5])
+        st=st+((arcs+ties).translate([cx,yc,0])^outer)
 t=T(st); t.export(f'{out}_stand.stl')
 print('stand',t.is_watertight,round(t.volume/1000,2),'cm3',np.round(t.bounds,1).tolist(),'lean',round(ang,1),'top span y',round(BD1-2*W,1),'slope len',round(L,1))
