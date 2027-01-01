@@ -1,0 +1,103 @@
+{
+ "title": "AL00016 Dads Badge memento v2",
+ "filaments": [
+  "#F7C200",
+  "#C8202A",
+  "#FFFFFF",
+  "#00A651",
+  "#141414"
+ ],
+ "plates": [
+  {
+   "name": "1 Badge v10, 100 mm (4 colours)",
+   "objects": [
+    {
+     "name": "Badge v10",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "yellow",
+       "stl": "/mnt/project-files/dads-badge/stl_v10/AL00016_Dads Badge_yellow.stl",
+       "slot": 1
+      },
+      {
+       "name": "red",
+       "stl": "/mnt/project-files/dads-badge/stl_v10/AL00016_Dads Badge_red.stl",
+       "slot": 2
+      },
+      {
+       "name": "white",
+       "stl": "/mnt/project-files/dads-badge/stl_v10/AL00016_Dads Badge_white.stl",
+       "slot": 3
+      },
+      {
+       "name": "green",
+       "stl": "/mnt/project-files/dads-badge/stl_v10/AL00016_Dads Badge_green.stl",
+       "slot": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2 Black rim with twist-lock stem",
+   "objects": [
+    {
+     "name": "Rim",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "rim",
+       "stl": "/home/claude/memento/v2/build/AL00016_Memento_v2_rim_black.stl",
+       "slot": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "3 Black stand with socket",
+   "objects": [
+    {
+     "name": "Stand",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "stand",
+       "stl": "/home/claude/memento/v2/build/AL00016_Memento_v2_stand_black.stl",
+       "slot": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "4 Text strip (blank)",
+   "objects": [
+    {
+     "name": "Text strip",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "strip",
+       "stl": "/home/claude/memento/v2/build/AL00016_Memento_v2_strip_black.stl",
+       "slot": 5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
