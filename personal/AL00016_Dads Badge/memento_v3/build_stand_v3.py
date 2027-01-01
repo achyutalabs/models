@@ -43,7 +43,7 @@ x0,x1,y0,y1=-58+W,58-W,-BD/2+WF,BD/2-W
 hw=(y1-y0)/2; ym=(y0+y1)/2; zw=CEIL-hw
 low=box(x0,y0,-1,x1,y1,zw)
 ridge=box(x0+hw,ym-0.05,CEIL-0.1,x1-hw,ym+0.05,CEIL)
-cav=Mf.batch_hull([low,ridge])+rbox(130-2*W,PD-2*W,6-2.0+1,3-W,-1)   # plinth hollow too, 2 mm top
+cav=Mf.batch_hull([low,ridge])   # plinth ring stays solid (no one-sided ledge)
 st=st-cav
 NT=54.0                                   # neck top
 BR=SR+0.25                                # bore
