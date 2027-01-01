@@ -55,6 +55,13 @@ st=st-(bore+sector(BR-0.5,GR,-half,90+half,gz0,gz1)+sector(BR-0.5,GR,180-half,27
 for a in (half+6,180+half+6):
     rib=Mf.cylinder(gz1-gz0,0.7,0.7,24).translate([GR*np.cos(np.radians(a)),GR*np.sin(np.radians(a)),gz0])
     st=st+(rib^Mf.cylinder(gz1-gz0,GR,GR,128).translate([0,0,gz0]))
+# feet: thin corner tabs that push the tipping line out front and back (no ballast needed)
+if P.get('FO',0):
+    FO,FW,FT=P['FO'],P.get('FW',24),P.get('FT',1.0)
+    for sx in (-1,1):
+        for sy in (-1,1):
+            tab=Mf.extrude(CS.square([FW-6,FO-2],center=True).offset(3,mf.JoinType.Round,quality=32),FT)
+            st=st+tab.translate([sx*(BW0/2-FW/2),sy*(BD0/2+FO/2-2),0])
 # coin pockets: 2 stacks of two Rs10 coins (27 mm) lying on the table inside the open base; 4 arc clips each, tied to the front/back walls
 if P.get('COINS',0):
     CR=27.6/2; CH=P.get('CH',3.0); yc=(-BD0/2+WF+BD0/2-W)/2
