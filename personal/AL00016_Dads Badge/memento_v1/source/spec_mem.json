@@ -1,0 +1,103 @@
+{
+ "title": "AL00016 Dads Badge memento v1",
+ "filaments": [
+  "#F7C200",
+  "#C8202A",
+  "#FFFFFF",
+  "#00A651",
+  "#141414"
+ ],
+ "plates": [
+  {
+   "name": "1 Badge 100 mm (4 colours)",
+   "objects": [
+    {
+     "name": "Badge v9",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "yellow",
+       "stl": "/mnt/project-files/dads-badge/stl_v9/AL00016_Dads Badge_yellow.stl",
+       "slot": 1
+      },
+      {
+       "name": "red",
+       "stl": "/mnt/project-files/dads-badge/stl_v9/AL00016_Dads Badge_red.stl",
+       "slot": 2
+      },
+      {
+       "name": "white",
+       "stl": "/mnt/project-files/dads-badge/stl_v9/AL00016_Dads Badge_white.stl",
+       "slot": 3
+      },
+      {
+       "name": "green",
+       "stl": "/mnt/project-files/dads-badge/stl_v9/AL00016_Dads Badge_green.stl",
+       "slot": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2 Black rim 120 mm",
+   "objects": [
+    {
+     "name": "Rim",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "rim",
+       "stl": "/home/claude/memento/build/AL00016_Memento_rim_black.stl",
+       "slot": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "3 Black stand",
+   "objects": [
+    {
+     "name": "Stand",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "stand",
+       "stl": "/home/claude/memento/build/AL00016_Memento_stand_black.stl",
+       "slot": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "4 Text strip (blank)",
+   "objects": [
+    {
+     "name": "Text strip",
+     "at": [
+      128,
+      128
+     ],
+     "parts": [
+      {
+       "name": "strip",
+       "stl": "/home/claude/memento/build/AL00016_Memento_strip_black.stl",
+       "slot": 5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
